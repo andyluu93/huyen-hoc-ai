@@ -5,12 +5,14 @@
   "description": "Lớp tính toán tất định cho Bát Tự, Tử Vi, Kinh Dịch chuẩn Việt Nam (lớp 1) và skill cho AI luận giải (lớp 2).",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=21"
   },
   "bin": {
-    "lich": "cli/lich.js"
+    "lich": "cli/lich.js",
+    "bat-tu": "cli/bat-tu.js",
+    "kinh-dich": "cli/kinh-dich.js"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test \"tests/**/*.test.js\""
   }
 }

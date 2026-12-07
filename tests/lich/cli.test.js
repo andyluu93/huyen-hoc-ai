@@ -102,3 +102,27 @@ test('Không có trường thời gian chạy; cùng đầu vào cho cùng đầ
   }
   assert.ok(!/[一-鿿]/.test(s), 'không chứa chữ Hán');
 });
+
+test('Phương án phụ theo quyết định đã chốt: giờ Tý và giờ đồng hồ khác giờ mặt trời', () => {
+  // Giờ Tý 23:30 (đồng hồ): mặc định đổi ngày 00:00, in thêm doi_ngay_23 với trụ ngày hôm sau.
+  const a = chay('--date', '2024-03-10', '--time', '23:30', '--city', 'Hà Nội', '--gio', 'dong-ho').json;
+  assert.equal(a.khau_kinh.doi_ngay, '00:00');
+  assert.equal(a.phuong_an_phu.doi_ngay_23.khac_mac_dinh, true);
+  assert.equal(a.phuong_an_phu.doi_ngay_23.ngay_tinh_tru_ngay, '2024-03-11');
+  // Chọn --doi-ngay 23 thì phương án phụ là doi_ngay_00
+  const a2 = chay('--date', '2024-03-10', '--time', '23:30', '--city', 'Hà Nội', '--gio', 'dong-ho', '--doi-ngay', '23').json;
+  assert.equal(a2.phuong_an_phu.doi_ngay_00.tu_tru.ngay.ten, a.tu_tru.ngay.ten);
+  // 00:30: hai khẩu kính trùng trụ ngày, vẫn in để AI xác nhận
+  const b = chay('--date', '2024-03-10', '--time', '0:30', '--city', 'Hà Nội', '--gio', 'dong-ho').json;
+  assert.equal(b.phuong_an_phu.doi_ngay_23.khac_mac_dinh, false);
+  // Sài Gòn 1970 (+08:00) 13:20: đồng hồ là giờ Mùi, mặt trời thực là giờ Ngọ; mặc định mặt trời, in thêm gio_dong_ho
+  const c = chay('--date', '1970-06-15', '--time', '13:20', '--city', 'Sài Gòn').json;
+  assert.equal(c.khau_kinh.gio_tinh_tru, 'mat-troi');
+  assert.equal(c.tu_tru.gio.chi, 'Ngọ');
+  assert.equal(c.phuong_an_phu.gio_dong_ho.tu_tru.gio.chi, 'Mùi');
+  // Chọn --gio dong-ho thì phương án phụ là gio_mat_troi
+  const c2 = chay('--date', '1970-06-15', '--time', '13:20', '--city', 'Sài Gòn', '--gio', 'dong-ho').json;
+  assert.equal(c2.phuong_an_phu.gio_mat_troi.tu_tru.gio.chi, 'Ngọ');
+  // Giờ thường, cùng canh giờ: không có phương án phụ
+  assert.deepEqual(chay('--date', '1990-06-15', '--time', '08:05', '--city', 'Hà Nội').json.phuong_an_phu, {});
+});

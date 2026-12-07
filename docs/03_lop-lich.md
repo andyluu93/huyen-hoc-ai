@@ -14,6 +14,7 @@ Ngày lập: 07/12/2026. JavaScript ESM thuần, Node.js >= 20, không dùng gó
 | `can-chi.js` | `canChiNam(jdUT)`, `canChiThang(jdUT)`, `canChiNgay(jdn)`, `canChiGio(phut, canNgay)` | Tên Hán Việt có dấu |
 | `dia-danh.js` + `dia-danh.json` | `timDiaDanh(ten)` | 63 tỉnh cũ, 34 tỉnh mới, mục đặc biệt Vĩnh Linh; trùng tên thì `ketQua = null` và trả `ungVien` |
 | `index.js` | `lapLich(dauVao)` | Ghép tất cả, trả JSON `schema_version: "lich/1"`; CLI `cli/lich.js` gọi hàm này |
+| `cli-dau-vao.js` | `docDoiSo(argv, them)`, `dauVaoLich(ds, {batBuocGio})`, `HUONG_DAN_NHAP_THOI_DIEM` | Bộ đọc cờ dùng chung cho `cli/lich.js`, `cli/bat-tu.js`, `cli/kinh-dich.js` |
 
 CLI: `node cli/lich.js --date 1990-06-15 --time 08:05 --city "Hà Nội"`. Xem `--help`. Lỗi trả JSON có khóa `loi` và mã thoát 2.
 
@@ -24,7 +25,11 @@ CLI: `node cli/lich.js --date 1990-06-15 --time 08:05 --city "Hà Nội"`. Xem `
 3. **Đổi ngày** (`--doi-ngay`): `00` (mặc định) giữ trụ ngày đến 23:59, khoảng 23:00 đến 23:59 là dạ Tý, can giờ khởi theo ngày hôm sau; `23` tính từ 23:00 sang ngày hôm sau.
 4. **Âm lịch trong kết quả** là âm lịch của ngày dương trên đồng hồ, tz chọn theo `tzLichAm`: 8 trước 1968, 7 từ 1968; vùng `nam` 1968 đến 1975 dùng 7 kèm cảnh báo.
 5. **Múi giờ**: miền Bắc `Asia/Bangkok`, miền Nam `Asia/Ho_Chi_Minh`, đọc offset lịch sử qua `Intl` (ICU 78.2, tzdata 2025c trên Node 25.6.1 của máy lập). Trước 1955 gắn cờ `chua_chac`. Giờ rơi vào khoảng đồng hồ bị nhảy hoặc lặp có ghi chú.
-6. **Cảnh báo** (`canh_bao`, mỗi mục có `ma` và `noi_dung`): cách ranh canh giờ dưới 15 phút, cách tiết lệnh hoặc trung khí dưới 15 phút, canh giờ theo đồng hồ khác theo mặt trời, múi giờ chưa chắc, lịch âm miền Nam 1968 đến 1975, địa danh khớp gần đúng hoặc vùng hỗn hợp (Quảng Trị), giờ Tý 23:00 đến 00:59, thiếu giờ sinh, năm ngoài 1900 đến 2100.
+6. **Phương án phụ** (`phuong_an_phu`, theo "Quyết định đã chốt" ở `docs/01_thiet-ke-he-thong.md`, anh duyệt 07/12/2026):
+   - Giờ Tý: mặc định đổi ngày 00:00. Khi giờ trên thang đang dùng rơi vào 23:00 đến 00:59, có thêm `phuong_an_phu.doi_ngay_23` (tứ trụ theo khẩu kính 23:00; nếu chọn `--doi-ngay 23` thì khóa là `doi_ngay_00`). Từ 00:00 đến 00:59 hai khẩu kính trùng trụ ngày, `khac_mac_dinh: false`.
+   - Loại giờ: mặc định giờ mặt trời thực. Khi canh giờ (hoặc trụ ngày, trụ giờ) theo đồng hồ khác theo mặt trời thực, có thêm `phuong_an_phu.gio_dong_ho` (chọn `--gio dong-ho` thì khóa là `gio_mat_troi`).
+   - Mỗi phương án ghi khẩu kính, ngày tính trụ ngày, tứ trụ, `khac_mac_dinh`. Không có phương án nào thì `phuong_an_phu` là `{}`.
+7. **Cảnh báo** (`canh_bao`, mỗi mục có `ma` và `noi_dung`): cách ranh canh giờ dưới 15 phút, cách tiết lệnh hoặc trung khí dưới 15 phút, canh giờ theo đồng hồ khác theo mặt trời, múi giờ chưa chắc, lịch âm miền Nam 1968 đến 1975, địa danh khớp gần đúng hoặc vùng hỗn hợp (Quảng Trị), giờ Tý 23:00 đến 00:59, thiếu giờ sinh, năm ngoài 1900 đến 2100.
 
 ## Độ chính xác đã kiểm
 
@@ -57,6 +62,6 @@ CLI: `node cli/lich.js --date 1990-06-15 --time 08:05 --city "Hà Nội"`. Xem `
 2. Trung tâm Bà Rịa - Vũng Tàu đặt là Bà Rịa (Wikidata vẫn ghi Vũng Tàu); chênh kinh độ 0,03°, khoảng 7 giây giờ mặt trời.
 3. Lịch âm miền Nam 1968 đến 1975 dùng tz 7 hay tz 8: chưa có nguồn.
 4. Giờ chính thức miền Bắc trước 1955 và cả nước trước 1945: tzdata không phản ánh đủ; offset chỉ để tham khảo.
-5. Mặc định `--gio mat-troi` và quy ước dạ Tý (can giờ theo ngày hôm sau) cần anh duyệt trước khi lớp Bát Tự dùng.
+5. Mặc định `--gio mat-troi` và đổi ngày 00:00 đã được anh duyệt ngày 07/12/2026 (in kèm phương án phụ). Quy ước dạ Tý (23:00 đến 23:59 can giờ theo ngày hôm sau) vẫn là quy ước của lớp lịch, trùng với engine Zhenyi.
 6. Đối chiếu toàn bộ mùng 1 các tháng 1900 đến 2100 với một bản port HND độc lập (ví dụ lunar-vn) chưa làm vì không cài gói; hiện chỉ có các mốc nêu trên. Chưa có nguồn độc lập cho bảng `docs/02_thang-am-lich-vn-khac-tq.md`.
 7. ΔT từ 2005 trở đi dùng đa thức dự báo của Espenak và Meeus (cho năm 2024 khoảng 74 giây); chưa đối chiếu với giá trị đo của IERS, sai số thêm ước cỡ vài giây.

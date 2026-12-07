@@ -10,6 +10,12 @@ Ngày lập: 07/12/2026. Anh duyệt: repo riêng tư `andyluu93/huyen-hoc-ai`, 
 4. **Đầu ra JSON tiếng Việt có `schema_version`**, không chứa chữ Hán, không có trường thời gian chạy (`generated_at`).
 5. **Mọi điểm chưa chắc phải hiện ra trong JSON** (mảng `canh_bao`), ví dụ giờ sinh sát ranh giới canh giờ hoặc tiết khí, múi giờ lịch sử chưa xác nhận.
 
+## Quyết định đã chốt (anh duyệt 07/12/2026)
+
+1. **Giờ Tý:** mặc định đổi ngày lúc 00:00; người sinh 23:00 đến 00:59 luôn được in thêm phương án đổi ngày lúc 23:00 để AI hỏi sự kiện quá khứ rồi chốt.
+2. **Loại giờ:** mặc định dùng giờ mặt trời thực theo kinh độ nơi sinh; khi giờ đồng hồ và giờ mặt trời thực rơi vào hai canh giờ khác nhau thì in cả hai phương án.
+3. **Đóng gói:** một repo, 3 skill riêng (Bát Tự, Tử Vi, Kinh Dịch), repo riêng tư.
+
 ## Cấu trúc thư mục
 
 ```
