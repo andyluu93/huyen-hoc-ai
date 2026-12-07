@@ -12,7 +12,7 @@ Ngày lập: 07/12/2026. JavaScript ESM thuần, Node.js >= 20, không dùng gó
 | `mui-gio.js` | `offsetLichSu(ngayGio, muiGio)`, `isoDiaPhuong(msUTC, muiGio)` | `muiGio`: `'bac'`, `'nam'`, tên IANA hoặc số giờ cố định |
 | `gio-mat-troi.js` | `gioMatTroiThuc(jdUT, kinhDo)` | LMT = UT + kinh độ/15; giờ thực = LMT + phương trình thời gian |
 | `can-chi.js` | `canChiNam(jdUT)`, `canChiThang(jdUT)`, `canChiNgay(jdn)`, `canChiGio(phut, canNgay)` | Tên Hán Việt có dấu |
-| `dia-danh.js` + `dia-danh.json` | `timDiaDanh(ten)` | 63 tỉnh cũ, 34 tỉnh mới, mục đặc biệt Vĩnh Linh; trùng tên thì `ketQua = null` và trả `ungVien` |
+| `dia-danh.js` + `dia-danh.json` | `timDiaDanh(ten)`, `tinhCuGopThanh(muc)` | 63 tỉnh cũ, 34 tỉnh mới, mục đặc biệt Vĩnh Linh; trùng tên thì `ketQua = null` và trả `ungVien`. `timDiaDanh` trả thêm `loc` (`cu`, `moi` hoặc `null`: hậu tố "(cũ)", "(mới)" người dùng đã ghi). `tinhCuGopThanh` trả danh sách tỉnh cũ của một tỉnh mới gộp từ nhiều tỉnh (trường `sap_nhap_tu`) |
 | `index.js` | `lapLich(dauVao)` | Ghép tất cả, trả JSON `schema_version: "lich/1"`; CLI `cli/lich.js` gọi hàm này |
 | `cli-dau-vao.js` | `docDoiSo(argv, them)`, `dauVaoLich(ds, {batBuocGio})`, `HUONG_DAN_NHAP_THOI_DIEM` | Bộ đọc cờ dùng chung cho `cli/lich.js`, `cli/bat-tu.js`, `cli/kinh-dich.js` |
 
@@ -28,8 +28,11 @@ CLI: `node cli/lich.js --date 1990-06-15 --time 08:05 --city "Hà Nội"`. Xem `
 6. **Phương án phụ** (`phuong_an_phu`, theo "Quyết định đã chốt" ở `docs/01_thiet-ke-he-thong.md`, anh duyệt 07/12/2026):
    - Giờ Tý: mặc định đổi ngày 00:00. Khi giờ trên thang đang dùng rơi vào 23:00 đến 00:59, có thêm `phuong_an_phu.doi_ngay_23` (tứ trụ theo khẩu kính 23:00; nếu chọn `--doi-ngay 23` thì khóa là `doi_ngay_00`). Từ 00:00 đến 00:59 hai khẩu kính trùng trụ ngày, `khac_mac_dinh: false`.
    - Loại giờ: mặc định giờ mặt trời thực. Khi canh giờ (hoặc trụ ngày, trụ giờ) theo đồng hồ khác theo mặt trời thực, có thêm `phuong_an_phu.gio_dong_ho` (chọn `--gio dong-ho` thì khóa là `gio_mat_troi`).
+   - Sát mốc đổi ngày: khi giờ trên thang đang dùng cách mốc đổi ngày của khẩu kính đang dùng (00:00, hoặc 23:00 với `--doi-ngay 23`) dưới 15 phút, có thêm `phuong_an_phu.ngay_ke`: tứ trụ nếu giờ sinh thật rơi sang bên kia mốc. Ngoài các trường chung còn có `gia_dinh` (giờ sinh thật lệch từ bao nhiêu phút, về phía nào) và `gio_dong_ho_goi_y` (một giờ đồng hồ, ngày dương lịch, nằm bên kia mốc, lệch tối thiểu cộng dư 1 phút, dùng để chạy lại). Trụ năm, trụ tháng của phương án này giữ theo thời điểm đã nhập. Với khẩu kính 00:00 và giờ rơi trước nửa đêm, `ngay_ke` trùng tứ trụ với `doi_ngay_23`.
    - Mỗi phương án ghi khẩu kính, ngày tính trụ ngày, tứ trụ, `khac_mac_dinh`. Không có phương án nào thì `phuong_an_phu` là `{}`.
-7. **Cảnh báo** (`canh_bao`, mỗi mục có `ma` và `noi_dung`): cách ranh canh giờ dưới 15 phút, cách tiết lệnh hoặc trung khí dưới 15 phút, canh giờ theo đồng hồ khác theo mặt trời, múi giờ chưa chắc, lịch âm miền Nam 1968 đến 1975, địa danh khớp gần đúng hoặc vùng hỗn hợp (Quảng Trị), giờ Tý 23:00 đến 00:59, thiếu giờ sinh, năm ngoài 1900 đến 2100.
+7. **Khoảng cách** (`khoang_cach`, đơn vị phút, làm tròn 1 chữ số thập phân): `ranh_canh_gio_phut`, `ranh_doi_ngay_phut` (từ giờ dùng tính trụ tới mốc đổi ngày của khẩu kính đang dùng, đo vòng qua nửa đêm, lấy phía gần hơn), `tiet_khi_gan_nhat_phut`, `tiet_lenh_gan_nhat_phut`.
+8. **Cảnh báo** (`canh_bao`, mỗi mục có `ma` và `noi_dung`): cách ranh canh giờ dưới 15 phút (`gan_ranh_canh_gio`), cách mốc đổi ngày dưới 15 phút (`gan_ranh_doi_ngay`, kèm `phuong_an_phu.ngay_ke`), cách tiết lệnh hoặc trung khí dưới 15 phút, canh giờ theo đồng hồ khác theo mặt trời, múi giờ chưa chắc, lịch âm miền Nam 1968 đến 1975, địa danh khớp gần đúng hoặc vùng hỗn hợp (Quảng Trị), tỉnh mới gộp từ nhiều tỉnh cũ (`dia_danh_tinh_moi_gop`), giờ Tý 23:00 đến 00:59, thiếu giờ sinh, năm ngoài 1900 đến 2100.
+   - `dia_danh_tinh_moi_gop`: phát khi tên nhập khớp một mục có `moi: true` và `sap_nhap_tu` từ 2 tỉnh trở lên, kể cả mục mang nhãn "cũ và mới" (ví dụ Đà Nẵng mới gồm Đà Nẵng và Quảng Nam). Mục cảnh báo có thêm trường `tinh_cu` (mảng tên tỉnh, thành cũ). Người dùng ghi rõ hậu tố "(cũ)" thì không cảnh báo. Tọa độ vẫn lấy theo trung tâm của mục đã khớp; muốn theo tỉnh cũ thì chạy lại với `--city "<tên tỉnh cũ> (cũ)"`.
 
 ## Độ chính xác đã kiểm
 
@@ -52,7 +55,7 @@ CLI: `node cli/lich.js --date 1990-06-15 --time 08:05 --city "Hà Nội"`. Xem `
 - Hong Kong Observatory, "Date and Time of the 24 Solar Terms", tệp `https://www.hko.gov.hk/en/gts/astronomy/data/files/24SolarTerms_<năm>.xml` (có các năm 2019 đến 2028). Dữ liệu lưu ở `tests/lich/du-lieu/hko-tiet-khi.json`.
 - U.S. Naval Observatory, API `https://aa.usno.navy.mil/api/seasons?year=<năm>` (phiên bản 4.0.1). Dữ liệu lưu ở `tests/lich/du-lieu/usno-phan-chi.json`. Espenak, "Solstices and Equinoxes 2001 to 2100" (astropixels.com) dùng để đối chiếu thêm bằng tay.
 - Wikipedia "Sexagenary cycle" (mốc can chi ngày).
-- Nghị quyết 202/2025/QH15 ngày 12/06/2025 về sắp xếp đơn vị hành chính cấp tỉnh (danh sách 34 đơn vị theo bài Nhân Dân "Quốc hội thông qua Nghị quyết về sắp xếp đơn vị hành chính cấp tỉnh, cả nước còn 34 tỉnh, thành").
+- Nghị quyết 202/2025/QH15 ngày 12/06/2025 về sắp xếp đơn vị hành chính cấp tỉnh (danh sách 34 đơn vị theo bài Nhân Dân "Quốc hội thông qua Nghị quyết về sắp xếp đơn vị hành chính cấp tỉnh, cả nước còn 34 tỉnh, thành"). Trường `sap_nhap_tu` (tỉnh mới gộp từ những tỉnh cũ nào; 23 trên 34 đơn vị mới là đơn vị gộp) và `thuoc_tinh_moi` đã có sẵn trong `dia-danh.json` từ lúc lập dữ liệu (tệp ghi nguồn là nghị quyết này, ngày tra 07/12/2026). Cảnh báo `dia_danh_tinh_moi_gop` chỉ đọc lại trường có sẵn; khi thêm cảnh báo chưa đối chiếu lại từng dòng với văn bản nghị quyết.
 - Tọa độ trung tâm hành chính: Wikidata thuộc tính P625, truy vấn SPARQL; mã QID ghi ở trường `nguon_toa_do` của từng mục.
 - Tham khảo cách làm (không chép mã): `LocalPaipan.ts` của ZhenYi (MIT).
 

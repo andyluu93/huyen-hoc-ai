@@ -2,7 +2,9 @@
 
 Nguồn: viết mới cho skill này (07/12/2026), đối chiếu mã `lib/bat-tu/index.js`, `lib/bat-tu/tu-dien.js`, `lib/bat-tu/README.md`, `docs/03_lop-lich.md` và đầu ra thật của `cli/bat-tu.js`. Khi mã lớp 1 đổi, sửa tệp này theo.
 
-Quy ước: `a.b[i]` là đường dẫn trường; chỉ số mảng đếm từ 0. "Bản gọn" là đầu ra mặc định (dưới 30 KB). "Bản đầy đủ" là khi chạy thêm `--json-day-du`.
+Quy ước: `a.b[i]` là đường dẫn trường; chỉ số mảng đếm từ 0. "Bản gọn" là đầu ra mặc định (dưới 30 KB). "Bản đầy đủ" là khi chạy thêm `--json-day-du` (khoảng 80 KB trở lên: ghi ra tệp rồi lọc phần cần, không in thẳng).
+
+Cách in: JSON hợp lệ, in kiểu gọn. Mảng hoặc đối tượng ngắn nằm trên một dòng, phần còn lại thụt 1 dấu cách mỗi cấp. Luôn đọc bằng bộ phân tích JSON, không dựa vào vị trí dòng.
 
 ## Khóa cấp cao
 
@@ -10,7 +12,7 @@ Quy ước: `a.b[i]` là đường dẫn trường; chỉ số mảng đếm t�
 |---|---|
 | `schema_version` | Luôn `"bat-tu/1"` |
 | `dau_vao` | `che_do` (`ngay_gio` hoặc `tu_tru`), `gioi_tinh`, `nam_xem`, `moc_nam_xem` (năm xem quy về 01/07 12:00 giờ Việt Nam). Chế độ `tu_tru` có thêm `tu_tru`, `nam_sinh`, `tuoi_khoi_van` |
-| `nguon` | Tên engine và lớp lịch đã dùng |
+| `nguon` | `engine`: tên, phiên bản engine và cách đưa tứ trụ vào (chế độ `ngay_gio`: tứ trụ do lớp lịch Việt Nam tính rồi đưa vào engine qua cổng nhập tứ trụ; chế độ `tu_tru`: người dùng nhập thẳng). `lich`: lớp lịch đã dùng, `null` ở chế độ `tu_tru` |
 | `lich` | Kết quả lớp lịch (`lich/1`); `null` ở chế độ nhập tứ trụ |
 | `tu_tru` | Chi tiết 4 trụ `nam`, `thang`, `ngay`, `gio` |
 | `nhat_chu` | `can`, `ngu_hanh`, `am_duong` của can ngày |
@@ -23,7 +25,7 @@ Quy ước: `a.b[i]` là đường dẫn trường; chỉ số mảng đếm t�
 | `tieu_van` | Chỉ ở bản đầy đủ: danh sách can chi tiểu vận |
 | `phan_ban` | Phán bàn Manh Phái của engine |
 | `canh_bao` | Mảng cảnh báo `{ma, noi_dung}` |
-| `phuong_an_phu` | Các cách lập khác (giờ Tý, giờ đồng hồ); `{}` nếu không có |
+| `phuong_an_phu` | Các cách lập khác (giờ Tý, giờ đồng hồ, ngày kề khi sát mốc đổi ngày); `{}` nếu không có |
 
 Lỗi: thay cho các khóa trên là `loi: {ma, noi_dung, chi_tiet?}`, mã thoát 2.
 
@@ -37,7 +39,7 @@ Lỗi: thay cho các khóa trên là `loi: {ma, noi_dung, chi_tiet?}`, mã thoá
 - `lich.gio_mat_troi_thuc`: `gio_mat_troi_thuc`, `lech_so_voi_dong_ho_phut`. Trụ ngày, trụ giờ mặc định tính theo giờ này.
 - `lich.tu_tru`: 4 trụ dạng ngắn (`can`, `chi`, `ten`); trùng với `tu_tru` cấp cao.
 - `lich.tiet_khi`: tiết khí trước, sau, tiết lệnh trước, sau (giờ địa phương và UT, `cach_phut`).
-- `lich.khoang_cach`: `ranh_canh_gio_phut`, `tiet_khi_gan_nhat_phut`, `tiet_lenh_gan_nhat_phut`. Số nhỏ là giờ sinh nằm sát ranh.
+- `lich.khoang_cach`: `ranh_canh_gio_phut`, `ranh_doi_ngay_phut`, `tiet_khi_gan_nhat_phut`, `tiet_lenh_gan_nhat_phut`. Số nhỏ là giờ sinh nằm sát ranh. `ranh_doi_ngay_phut` là số phút từ giờ dùng tính trụ (giờ mặt trời thực hoặc giờ đồng hồ, theo `khau_kinh.gio_tinh_tru`) tới mốc đổi ngày của khẩu kính đang dùng (00:00, hoặc 23:00 khi chạy `--doi-ngay 23`); dưới 15 phút thì có cảnh báo `gan_ranh_doi_ngay` và `phuong_an_phu.ngay_ke`.
 
 Năm can chi đổi ở Lập Xuân, tháng đổi ở tiết lệnh, không theo mùng 1 Tết hay mùng 1 âm lịch. Khi người dùng hỏi "sao tuổi tôi là năm X", giải thích bằng trường này, không tự tính.
 
@@ -46,6 +48,7 @@ Năm can chi đổi ở Lập Xuân, tháng đổi ở tiết lệnh, không the
 | Trường | Ý nghĩa |
 |---|---|
 | `ten`, `can`, `chi` | Can chi của trụ |
+| `ngu_hanh_can` | Hành của thiên can trụ này (Mộc, Hỏa, Thổ, Kim, Thủy). Hành của địa chi đọc ở `tang_can[0].ngu_hanh` (bản khí) |
 | `thap_than_can`, `thap_than_chi` | Thập thần của can và của bản khí chi so với nhật chủ. Ở trụ ngày, `thap_than_can` là "Nhật Chủ" |
 | `tang_can[]` | Các can ẩn trong chi: `can`, `loai` (Bản khí, Trung khí, Dư khí), `ngu_hanh`, `thap_than`. `tang_can[0]` là bản khí |
 | `nap_am` | Nạp âm của trụ |
@@ -66,7 +69,8 @@ Lưu ý: "Không Vong" trong `than_sat` là thần sát của engine; `tuan_khon
 - `tiet_lenh_moc`, `khoang_cach_ngay`: tiết lệnh dùng để đếm.
 - `tu_binh`: cách tính kiểu Tử Bình (3 ngày = 1 năm), có `ngay_khoi_van_uoc_tinh`. **Chỉ để tham khảo**; đại vận trong JSON không theo số này.
 - `manh_phai.tuoi_mu`: hư tuế khởi vận theo quy tắc Manh Phái của engine (kẹp 1 đến 10, `bi_kep`). Đây là số engine dùng.
-- `nam_khoi_van`: năm bắt đầu đại vận 1 (năm sinh dương lịch + hư tuế - 1).
+- `hu_tue_dua_vao_engine`: hư tuế khởi vận thực tế đã truyền cho engine. Chế độ `ngay_gio`: bằng `manh_phai.tuoi_mu`. Chế độ `tu_tru`: bằng giá trị `--tuoi-khoi-van`, hoặc `null` nếu không nhập (khi đó đại vận không có năm, tuổi).
+- `nam_khoi_van`: năm bắt đầu đại vận 1 (năm sinh dương lịch + hư tuế - 1). Hư tuế 1 thì `nam_khoi_van` chính là năm sinh.
 - `quy_tac_giao_van`: giao vận theo hành nạp âm năm sinh, tiết khí, giờ trong ngày; `mo_ta` có câu giải thích sẵn.
 
 ## `dai_van[i]`
@@ -82,6 +86,8 @@ Lưu ý: "Không Vong" trong `than_sat` là thần sát của engine; `tuan_khon
 | `luu_nien[]` | Chỉ ở bản đầy đủ: từng năm trong vận, cùng cấu trúc với `luu_nien` cấp cao |
 
 Chế độ nhập tứ trụ mà thiếu năm sinh hoặc tuổi khởi vận: `nam_bat_dau`, `tuoi_mu_bat_dau`, `giao_van` là `null`; không nói năm của vận.
+
+`dai_van[0].giao_van` có thể đứng **trước ngày sinh** (có cảnh báo `giao_van_truoc_ngay_sinh`). Đây là hệ quả đúng của quy tắc engine, không phải lỗi: khi hư tuế khởi vận là 1, đại vận 1 tính từ chính năm sinh, còn ngày giao vận lấy theo quy tắc hành nạp âm năm sinh (`khoi_van.quy_tac_giao_van`: một tiết khí cố định trong năm), nên mốc của năm sinh có thể rơi trước ngày sinh. Cách nói: người này ở trong đại vận 1 ngay từ lúc sinh; không nói "giao vận ngày ..." cho mốc đó. Mốc đổi vận đầu tiên có thật là `dai_van[0].chuyen_chi_van`.
 
 ## `luu_nien` (năm xem)
 
@@ -118,6 +124,7 @@ Cùng cấu trúc:
 - `tuong_phap`: đường tượng pháp; `null` khi không có hoặc khi chủ công đã là tượng pháp bổ trợ.
 - `so_duong_lam_cong`: `tong`, `thanh_lap`, `co_dieu_kien`.
 - `cac_duong_lam_cong`: bản gọn chỉ giữ tối đa 4 đường đã thành lập hoặc có điều kiện, không lặp chủ công, thứ công. Bản đầy đủ in tất cả.
+- `ghi_chu` (`phan_ban.ghi_chu`): một câu cố định nhắc giới hạn của phán bàn (engine quy tắc tất định; tuế vận chỉ tái hiện chủ công của nguyên cục; ghi chú tự do của engine bị bỏ). Không phải dữ liệu của lá số, không trích làm căn cứ.
 
 Vị trí: trong engine, phía mình (chủ vị) là trụ ngày và trụ giờ; phía ngoài (khách vị, "Tân vị") là trụ năm và trụ tháng.
 
@@ -137,6 +144,8 @@ Engine **không** xuất: ám hợp giữa hai địa chi (Ngọ Hợi, Dần S�
 
 Engine không cộng dồn điểm gốc; gốc tại chỗ và ngoại viện ở trụ khác tách riêng. Đừng tự cộng.
 
+`can_khi` chỉ có đúng 4 phần tử, ứng với 4 thiên can của năm, tháng, ngày, giờ (`nut` là "Can năm ...", "Can tháng ...", "Can ngày ...", "Can giờ ..."). Không có mục cho địa chi hay tàng can. Trong `can_khi` không có trường hành; hành của từng thiên can đọc ở `tu_tru.<trụ>.ngu_hanh_can` (can ngày còn có ở `nhat_chu.ngu_hanh`).
+
 ### `khi_the`
 
 `diem_ngu_hanh` (điểm 5 hành của engine, khác `ngu_hanh_dem`), `the_troi` (`null` nếu không có hành nào thành thế; nếu có: `hanh[]`, `diem`, `hanh_bi_che`, `do_tin_cay`), `so_nhom_the`.
@@ -150,13 +159,25 @@ Engine không cộng dồn điểm gốc; gốc tại chỗ và ngoại viện �
 | `luu_nien` | `nam`, `can_chi` |
 | `dai_han` | Đại hạn theo trụ (ví dụ "Đại hạn trụ ngày") và `tuoi_mu_hien_tai` |
 | `hieu_ung` | Thân phận được dẫn động; Trạng thái thay đổi; Kích hoạt; Bối cảnh giai đoạn; Trung tính; Chưa xác định |
-| `so_dan_dong`, `dan_dong[]` | Tổng số dẫn động và danh sách. Bản gọn in tối đa 8; `so_dan_dong` lớn hơn số phần tử thì chạy bản đầy đủ để xem hết |
-| `tai_hien_trang_thai` | State Replay: `chu_cong_goc`, `giai_doan[]` mỗi tầng (Đại vận, Lưu niên) có `trang_thai`, `da_tiep_quan`, `so_thay_doi` |
-| `quan_he_tue_van[]` | Chỉ ở bản đầy đủ: quan hệ giữa vận, năm và nguyên cục |
+| `so_dan_dong`, `dan_dong[]` | Tổng số dẫn động và danh sách. Bản gọn in tối đa 8 mục; khi phải cắt thì giữ trước các mục `pham_vi` "Đủ điều kiện ứng kỳ lớn", rồi các mục tầng Lưu niên, rồi phần còn lại (các mục được giữ vẫn theo thứ tự gốc của engine) |
+| `dan_dong_bi_cat` | `true` khi `dan_dong` của bản gọn đã bị cắt (ít hơn `so_dan_dong`): chạy lại năm đó với `--json-day-du` để xem hết. Bản đầy đủ luôn `false` |
+| `tai_hien_trang_thai` | State Replay: `co_du_lieu`, `chu_cong_goc`, `giai_doan[]` mỗi tầng (Đại vận, Lưu niên) có `trang_thai`, `da_tiep_quan`, `so_thay_doi`. `co_du_lieu: false` (lá số không có chủ công để tái hiện) thì `giai_doan` rỗng, không luận trạng thái chủ công theo năm. `tai_hien_trang_thai` có thể là `null` |
+| `quan_he_tue_van[]` | Chỉ ở bản đầy đủ: quan hệ giữa vận, năm và nguyên cục. Mỗi mục: `tang` (Đại vận, Lưu niên), `loai` (cùng bộ nhãn với `quan_he_nguyen_cuc`, có cả Sinh, Khắc và các nhãn đáo vị), `nut` (chữ của nguyên cục bị chạm) |
+| `ghi_chu` | Câu cố định: không xuất lưu nguyệt, năm xem quy về mốc 01/07; bên trong engine ranh lưu niên và ngày giao vận theo tiết khí giờ Bắc Kinh. Dùng để viết mục Giới hạn, không phải dữ liệu của lá số |
 
 `dan_dong[i]`: `tang` (Đại vận, Lưu niên), `loai` (Hợp dẫn động, Xung dẫn động, Xuyên dẫn động, Phá dẫn động, Hình dẫn động, Thân phận đáo vị, Đáo vị, Dẫn động xuyên giai đoạn, Thân phận dẫn động xuyên giai đoạn), `the_dao_vi` (khi là đáo vị: Đồng chi đáo vị, Đồng can đáo vị, Thông lộc đáo vị, Nguyên thân đáo vị, Tàng can thấu xuất, Tàng can hiện hình, hoặc nhãn quan hệ khác), `nut` (chữ trong nguyên cục bị chạm), `pham_vi` (Cấp giai đoạn; Đủ điều kiện ứng kỳ lớn; Chỉ là manh mối ứng kỳ; Chỉ để định vị thời gian).
 
-`tai_hien_trang_thai.giai_doan[i].trang_thai`: Duy trì nguyên cục; Được tăng cường (ứng viên); Có biến động, cần trọng tài ngữ cảnh (ứng viên); Giai đoạn đã tiếp quản chủ công; Cấu trúc biến hóa (ứng viên). `da_tiep_quan: false` ở tầng đại vận nghĩa là vận chưa trực tiếp chạm chủ công, nên dẫn động ở lưu niên chỉ là tín hiệu vừa phải.
+- `dan_dong[i].nut` có thể là `null`: dẫn động đó không gắn với một chữ cụ thể của nguyên cục. Gặp ở loại "Dẫn động xuyên giai đoạn" và "Thân phận dẫn động xuyên giai đoạn": chữ của lưu niên tác động vào nửa đại vận đang không hành (can vận hoặc chi vận), làm nửa đó được dẫn động sớm hoặc dẫn động lại; đích là chữ của đại vận chứ không phải chữ của nguyên cục. Không tự gán chữ cho các mục này.
+- `pham_vi` theo tầng (đối chiếu mã engine): dẫn động tầng Đại vận luôn là "Cấp giai đoạn". Dẫn động tầng Lưu niên là "Đủ điều kiện ứng kỳ lớn" khi đại vận đang hành đã chạm trực tiếp chữ của chủ công (bằng thân phận đáo vị, bằng quan hệ trực tiếp như hợp, xung, xuyên, phá, hình, đồng chữ, hoặc được State Replay xác nhận); ngược lại là "Chỉ là manh mối ứng kỳ".
+
+`tai_hien_trang_thai.giai_doan[i].trang_thai`: Duy trì nguyên cục; Được tăng cường (ứng viên); Có biến động, cần trọng tài ngữ cảnh (ứng viên); Giai đoạn đã tiếp quản chủ công; Cấu trúc biến hóa (ứng viên).
+
+Cách đọc `giai_doan` (đối chiếu mã State Replay của engine):
+
+- Tái hiện dồn theo tầng: tầng Lưu niên gộp mọi thay đổi của tầng Đại vận cộng với của năm xem. `so_thay_doi` cũng là số dồn (kể cả các thay đổi chỉ là bối cảnh sinh khắc), không dùng để so mạnh yếu.
+- `da_tiep_quan` chỉ được engine tính cho **tầng Đại vận**: `true` khi đại vận có thay đổi trực tiếp lên chủ công (đáo vị vào chữ của chủ công, xung hoặc hợp tác động, tổn hại cấu trúc, mộ khố động, tam hợp hoặc hội cục mới, sức gốc của chữ làm công đổi). `false` ở tầng Đại vận nghĩa là vận chưa trực tiếp chạm chủ công, nên dẫn động ở lưu niên chỉ là tín hiệu vừa phải.
+- Ở **tầng Lưu niên**, `da_tiep_quan` luôn là `false` và không mang nghĩa gì. Tầng Lưu niên có `trang_thai` "Giai đoạn đã tiếp quản chủ công" kèm `da_tiep_quan: false` là bình thường: tính dồn tới năm đó đã có chữ đáo vị vào đúng chữ của chủ công (hoặc một phép hợp gặp chữ đang bị xung trong nguyên cục) và không có thay đổi nào nặng hơn. Không dùng tổ hợp này để kết luận "đại vận đã tiếp quản"; việc đó chỉ đọc ở `da_tiep_quan` của tầng Đại vận.
+- `trang_thai` và `da_tiep_quan` là hai phép đo khác nhau: tầng Đại vận có thể "Duy trì nguyên cục" mà `da_tiep_quan: true`.
 
 Không có lưu nguyệt. Người dùng hỏi theo tháng thì nói rõ CLI chưa xuất lưu nguyệt.
 
@@ -165,6 +186,7 @@ Không có lưu nguyệt. Người dùng hỏi theo tháng thì nói rõ CLI ch�
 | `ma` | Nói với người dùng | Việc cần làm |
 |---|---|---|
 | `gan_ranh_canh_gio` | Giờ sinh sát ranh hai canh giờ, lệch vài phút là đổi trụ giờ | Hỏi nguồn giờ sinh; đề nghị nghiệm bàn |
+| `gan_ranh_doi_ngay` | Giờ dùng tính trụ cách mốc đổi ngày (00:00, hoặc 23:00 khi dùng `--doi-ngay 23`) dưới 15 phút; lệch vài phút là đổi trụ ngày, tức đổi cả nhật chủ | Có `phuong_an_phu.ngay_ke`; hỏi nguồn giờ sinh; chạy lệnh ở `cach_lap_day_du` rồi nghiệm bàn |
 | `gan_tiet_lenh`, `gan_trung_khi` | Sinh sát thời điểm đổi tiết; trụ tháng (có khi cả trụ năm) có thể khác | Đề nghị nghiệm bàn; nói kết luận về trụ tháng kém chắc |
 | `canh_gio_dong_ho_khac_mat_troi` | Giờ đồng hồ và giờ mặt trời rơi vào hai canh giờ khác nhau | Có `phuong_an_phu.gio_dong_ho`; nghiệm bàn |
 | `ngay_mat_troi_khac_ngay_dong_ho` | Theo giờ mặt trời, ngày tính trụ khác ngày trên đồng hồ | Giải thích ngắn; nghiệm bàn nếu người dùng nghi ngờ |
@@ -172,16 +194,42 @@ Không có lưu nguyệt. Người dùng hỏi theo tháng thì nói rõ CLI ch�
 | `mui_gio_chua_chac` | Múi giờ lịch sử năm đó chưa chắc | Nói giờ quy đổi có thể lệch |
 | `lich_am_mien_nam_1968_1975` | Âm lịch miền Nam giai đoạn này có thể khác miền Bắc | Nếu người dùng nhập âm lịch: hỏi lại ngày dương |
 | `dia_danh_khop_gan_dung`, `dia_danh_vung_hon_hop` | Tên tỉnh khớp gần đúng, hoặc vùng có hai múi giờ | Xác nhận lại nơi sinh |
+| `dia_danh_tinh_moi_gop` | Tên nơi sinh là một tỉnh, thành mới (từ 07/2025) gộp từ nhiều tỉnh cũ; tọa độ đang lấy theo trung tâm mới. Mục này có thêm trường `tinh_cu` (mảng tên các tỉnh, thành cũ) | Hỏi người dùng sinh ở tỉnh cũ nào trong `tinh_cu`, chạy lại với `--city "<tên tỉnh cũ> (cũ)"`. Đã ghi "(cũ)" thì không còn cảnh báo |
 | `ngoai_pham_vi_kiem_chung` | Năm ngoài 1900 đến 2100 | Nói độ chính xác lịch chưa được kiểm |
 | `sinh_truoc_lap_xuan_nam_duong` | Sinh đầu năm dương lịch nhưng trước Lập Xuân | Giải thích tuổi can chi theo Lập Xuân |
 | `tuoi_khoi_van_bi_kep` | Tuổi khởi vận bị engine giới hạn về 1 hoặc 10 | Nói mốc đại vận kém chắc |
+| `giao_van_truoc_ngay_sinh` | Mốc giao vận của đại vận 1 đứng trước ngày sinh (hư tuế khởi vận 1: đại vận 1 tính từ năm sinh) | Không phải lỗi. Nói người này ở trong đại vận 1 từ lúc sinh; không nêu ngày `dai_van[0].giao_van` như một mốc đổi vận. Xem mục `dai_van[i]` |
 | `ngay_giao_van_khac_engine` | Ngày giao vận theo giờ Việt Nam lệch một ngày so với engine | Chỉ quan trọng khi năm xem trùng năm đó; nói ngày giao vận có thể lệch một ngày |
 | `nhap_tu_tru`, `thieu_nam_sinh`, `thieu_tuoi_khoi_van` | Nhập thẳng 4 trụ nên không kiểm được giờ sinh; có thể thiếu năm vận | Không nói năm của vận khi trường là `null` |
 | `thieu_gio_sinh` | Thiếu giờ | Không xảy ra ở `bat-tu.js` (CLI báo lỗi `thieu_gio`) |
 
 ## `phuong_an_phu`
 
-Khóa có thể có: `doi_ngay_23` (hoặc `doi_ngay_00` khi đang chạy `--doi-ngay 23`), `gio_dong_ho` (hoặc `gio_mat_troi` khi đang chạy `--gio dong-ho`). Mỗi mục: `khau_kinh`, `ngay_tinh_tru_ngay`, `tu_tru` (4 trụ), `khac_mac_dinh`, `chu_cong` (`ten`, `loai`, `trang_thai`; `null` khi `khac_mac_dinh` là `false`), `cach_lap_day_du` (cờ để chạy lại lá số đầy đủ theo phương án đó). Mục `gio_dong_ho` có thêm `gio_dung_tinh`.
+Khóa có thể có:
+
+| Khóa | Khi nào có | Lệnh ở `cach_lap_day_du` |
+|---|---|---|
+| `doi_ngay_23` (hoặc `doi_ngay_00` khi đang chạy `--doi-ngay 23`) | Giờ dùng tính trụ rơi vào giờ Tý (23:00 đến 00:59) | `--doi-ngay 23` (hoặc `--doi-ngay 00`) |
+| `gio_dong_ho` (hoặc `gio_mat_troi` khi đang chạy `--gio dong-ho`) | Giờ đồng hồ và giờ mặt trời thực cho canh giờ hoặc trụ ngày, trụ giờ khác nhau | `--gio dong-ho` (hoặc `--gio mat-troi`) |
+| `ngay_ke` | Giờ dùng tính trụ cách mốc đổi ngày dưới 15 phút (`lich.khoang_cach.ranh_doi_ngay_phut`): lá số nếu giờ sinh thật rơi sang ngày kề | `--date ... --time ...` theo `gio_dong_ho_goi_y` |
+
+Mỗi mục có:
+
+| Trường | Ý nghĩa |
+|---|---|
+| `khau_kinh`, `ngay_tinh_tru_ngay`, `tu_tru` (4 trụ) | Khẩu kính và tứ trụ của phương án |
+| `khac_mac_dinh` | Tứ trụ có khác lá số mặc định không |
+| `chu_cong`, `thu_cong` | Tóm tắt `ten`, `loai`, `trang_thai` của chủ công, thứ công theo phương án đó; `null` khi không có đường tương ứng hoặc khi `khac_mac_dinh` là `false` |
+| `dong_chu_cong` | Như `phan_ban.dong_chu_cong` của phương án; `null` khi `khac_mac_dinh` là `false` |
+| `can_khi_can_ngay` | `trang_thai`, `du_luc_phat_cong` của can ngày theo phương án (như phần tử "Can ngày" trong `phan_ban.can_khi`); `null` khi `khac_mac_dinh` là `false` |
+| `khac_biet[]` | Danh sách câu ngắn nêu điểm khác so với mặc định: trụ nào đổi, chủ công và thứ công đổi hay không (kể cả trường hợp cùng tên nhưng khác chữ làm công, chữ bị tác động), đồng chủ công, căn khí can ngày. Rỗng khi `khac_mac_dinh` là `false` |
+| `cach_lap_day_du` | Lệnh để chạy lại lá số đầy đủ theo phương án đó |
+| `gio_dung_tinh` | Chỉ ở `gio_dong_ho`, `gio_mat_troi`: giờ trên thang giờ kia |
+| `gia_dinh`, `gio_dong_ho_goi_y` | Chỉ ở `ngay_ke`: giả định về giờ sinh thật (lệch bao nhiêu phút, về phía nào) và một giờ đồng hồ (ngày dương lịch) nằm bên kia mốc đổi ngày, dùng để chạy lại |
+
+**Tóm tắt này chỉ để nhận biết có khác hay không.** `chu_cong.ten` trùng với mặc định chưa có nghĩa là chủ công không đổi: xem `khac_biet`, rồi chạy lệnh ở `cach_lap_day_du` để có JSON đầy đủ trước khi mô tả khác biệt cho người dùng (quy tắc 7 của `SKILL.md`).
+
+Sinh sát nửa đêm theo khẩu kính 00:00, `ngay_ke` và `doi_ngay_23` có thể cho cùng tứ trụ (cùng trụ ngày hôm sau, giờ Tý): đó là hai lý do khác nhau dẫn tới cùng một lá số.
 
 `khac_mac_dinh: false` (ví dụ sinh 00:00 đến 00:59, hai cách đổi ngày cho cùng trụ ngày) thì chỉ nhắc ngắn, không cần nghiệm bàn.
 

@@ -6,6 +6,7 @@
 import { lapLich, LoiLich } from '../lib/lich/index.js';
 import { docDoiSo, dauVaoLich, coCoLich, HUONG_DAN_NHAP_THOI_DIEM } from '../lib/lich/cli-dau-vao.js';
 import { lapBatTu, LoiBatTu, SCHEMA_VERSION } from '../lib/bat-tu/index.js';
+import { inGon } from '../lib/bat-tu/in-json.js';
 
 const HUONG_DAN = `Cách dùng:
   node cli/bat-tu.js --date YYYY-MM-DD --time H:MM (--city "Tên" | --lon KINH_DO (--tz TZ | --vung bac|nam)) --gender nam|nu [tùy chọn]
@@ -72,7 +73,8 @@ function main(argv) {
     lich.canh_bao.unshift(...canhBaoThem);
     kq = lapBatTu({ lich, gioiTinh, namXem, dayDu });
   }
-  process.stdout.write(JSON.stringify(kq, null, 2) + '\n');
+  // In kiểu gọn (mảng, đối tượng ngắn nằm trên một dòng; thụt 1 dấu cách) để bản mặc định giữ dưới 30 KB.
+  process.stdout.write(inGon(kq) + '\n');
 }
 
 try {

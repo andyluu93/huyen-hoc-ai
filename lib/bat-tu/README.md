@@ -25,11 +25,20 @@ lapBatTu({ lich: lapLich({...}), gioiTinh: 'nam', namXem: 2027, dayDu: false });
 lapBatTu({ tuTru: ['Canh Ngọ', 'Nhâm Ngọ', 'Tân Hợi', 'Ất Mùi'], namSinh: 1990, tuoiKhoiVan: 7, gioiTinh: 'nam' });
 ```
 
-CLI: `node cli/bat-tu.js --help`. Khóa chính của bản gọn (dưới 30 KB): `lich`, `tu_tru` (tàng can, thập thần, nạp âm, trường sinh, tuần không, thần sát từng trụ), `nhat_chu`, `cung_phu`, `than_sat` (số tên tìm thấy, bộ 78 quy tắc, 59 tên), `khoi_van`, `dai_van` (10 vận), `luu_nien`, `phan_ban` (chủ công, thứ công, 4 đường làm công khác, quan hệ nguyên cục, căn khí, khí thế, tuế vận và State Replay), `canh_bao`, `phuong_an_phu`. `--json-day-du` thêm mọi đường làm công, mọi quan hệ, lưu niên từng đại vận, 12 đại vận, tiểu vận.
+CLI: `node cli/bat-tu.js --help`. CLI in JSON kiểu gọn bằng `in-json.js` (mảng, đối tượng ngắn nằm trên một dòng; thụt 1 dấu cách), nhờ đó bản gọn giữ dưới 30 KB sau khi thêm trường. Khóa chính của bản gọn (dưới 30 KB): `lich`, `tu_tru` (tàng can, thập thần, nạp âm, trường sinh, tuần không, thần sát từng trụ), `nhat_chu`, `cung_phu`, `than_sat` (số tên tìm thấy, bộ 78 quy tắc, 59 tên), `khoi_van`, `dai_van` (10 vận), `luu_nien`, `phan_ban` (chủ công, thứ công, 4 đường làm công khác, quan hệ nguyên cục, căn khí, khí thế, tuế vận và State Replay), `canh_bao`, `phuong_an_phu`. `--json-day-du` thêm mọi đường làm công, mọi quan hệ, mọi dẫn động, lưu niên từng đại vận, 12 đại vận, tiểu vận.
+
+Điểm cần biết khi đọc đầu ra:
+
+- `phan_ban.tue_van.dan_dong` ở bản gọn giữ tối đa 8 mục; khi cắt thì ưu tiên mục "Đủ điều kiện ứng kỳ lớn", rồi tầng Lưu niên, rồi phần còn lại, và đặt `dan_dong_bi_cat: true`.
+- `phuong_an_phu.<tên>` có tóm tắt `chu_cong`, `dong_chu_cong`, `thu_cong`, `can_khi_can_ngay` và `khac_biet[]` so với mặc định; muốn mô tả khác biệt phải chạy lại theo `cach_lap_day_du`.
+- `dai_van[0].giao_van` có thể đứng trước ngày sinh khi hư tuế khởi vận là 1 (cảnh báo `giao_van_truoc_ngay_sinh`): engine tính đại vận 1 từ năm sinh và lấy ngày giao vận theo tiết khí của quy tắc nạp âm trong năm đó.
+- `tu_tru.<trụ>.ngu_hanh_can`: hành của thiên can từng trụ.
 
 ## Kiểm thử
 
 - `tests/bat-tu/bat-tu.test.js`: Lập Xuân 2024, Tết Ất Sửu 1985, Hà Nội 15/06/1970 00:30, giờ Tý, giờ đồng hồ khác giờ mặt trời, nhập tứ trụ, tất định, không chữ Hán, tuổi khởi vận (tự tính từ giờ tiết khí HKO, công thức ghi trong test).
+- `tests/bat-tu/bo-sung.test.js`: sát mốc đổi ngày (`ngay_ke`), tóm tắt và `khac_biet` của phương án phụ, cắt dẫn động có ưu tiên, cảnh báo giao vận trước ngày sinh, `ngu_hanh_can`, kích thước bản gọn trên loạt lá số giả ngẫu nhiên, cách in JSON kiểu gọn.
+- `tests/bat-tu/ghep-bao-cao.test.js`: script ghép báo cáo HTML của skill (ký tự `$`, thứ tự thuộc tính của `<section>`, section thiếu `id` hoặc `data-muc`).
 - `tests/bat-tu/doi-chieu-zhenyi.test.js`: 5 ca TP.HCM sau 1975 không sát tiết lệnh, ranh canh giờ: lá số và kết quả phán bàn của phép bọc trùng hoàn toàn với chế độ ngày giờ của engine.
 
 ## Điểm chưa chắc
