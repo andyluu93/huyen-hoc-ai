@@ -1,0 +1,3014 @@
+{
+ "nguon": "https://github.com/kentang2017/ichingshifa (MIT), src/ichingshifa/data.pkl, commit 6526fe4, tra 07/12/2026",
+ "quy_uoc_ma": "chuỗi 6 ký tự, ký tự đầu là hào 1 (dưới cùng), 1 = dương, 0 = âm",
+ "que": {
+  "000000": {
+   "thuong_quai": "Khôn",
+   "ha_quai": "Khôn",
+   "cung": "Khôn",
+   "ngu_hanh_cung": "Thổ",
+   "the_he": "Bát thuần",
+   "the": 6,
+   "ung": 3,
+   "hao": [
+    {
+     "can": "Ất",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Ất",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Ất",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Quý",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Quý",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Quý",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Tử Tôn"
+    }
+   ]
+  },
+  "000001": {
+   "thuong_quai": "Cấn",
+   "ha_quai": "Khôn",
+   "cung": "Càn",
+   "ngu_hanh_cung": "Kim",
+   "the_he": "Ngũ thế",
+   "the": 5,
+   "ung": 2,
+   "hao": [
+    {
+     "can": "Ất",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Ất",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Ất",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Bính",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Bính",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Bính",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Thê Tài"
+    }
+   ]
+  },
+  "000010": {
+   "thuong_quai": "Khảm",
+   "ha_quai": "Khôn",
+   "cung": "Khôn",
+   "ngu_hanh_cung": "Thổ",
+   "the_he": "Quy hồn",
+   "the": 3,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Ất",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Ất",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Ất",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Thê Tài"
+    }
+   ]
+  },
+  "000011": {
+   "thuong_quai": "Tốn",
+   "ha_quai": "Khôn",
+   "cung": "Càn",
+   "ngu_hanh_cung": "Kim",
+   "the_he": "Tứ thế",
+   "the": 4,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Ất",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Ất",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Ất",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Tân",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Tân",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Tân",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Thê Tài"
+    }
+   ]
+  },
+  "000100": {
+   "thuong_quai": "Chấn",
+   "ha_quai": "Khôn",
+   "cung": "Chấn",
+   "ngu_hanh_cung": "Mộc",
+   "the_he": "Nhất thế",
+   "the": 1,
+   "ung": 4,
+   "hao": [
+    {
+     "can": "Ất",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Ất",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Ất",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Canh",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    }
+   ]
+  },
+  "000101": {
+   "thuong_quai": "Ly",
+   "ha_quai": "Khôn",
+   "cung": "Càn",
+   "ngu_hanh_cung": "Kim",
+   "the_he": "Du hồn",
+   "the": 4,
+   "ung": 1,
+   "hao": [
+    {
+     "can": "Ất",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Ất",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Ất",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    }
+   ]
+  },
+  "000110": {
+   "thuong_quai": "Đoài",
+   "ha_quai": "Khôn",
+   "cung": "Đoài",
+   "ngu_hanh_cung": "Kim",
+   "the_he": "Nhị thế",
+   "the": 2,
+   "ung": 5,
+   "hao": [
+    {
+     "can": "Ất",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Ất",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Ất",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    }
+   ]
+  },
+  "000111": {
+   "thuong_quai": "Càn",
+   "ha_quai": "Khôn",
+   "cung": "Càn",
+   "ngu_hanh_cung": "Kim",
+   "the_he": "Tam thế",
+   "the": 3,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Ất",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Ất",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Ất",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    }
+   ]
+  },
+  "001000": {
+   "thuong_quai": "Khôn",
+   "ha_quai": "Cấn",
+   "cung": "Đoài",
+   "ngu_hanh_cung": "Kim",
+   "the_he": "Ngũ thế",
+   "the": 5,
+   "ung": 2,
+   "hao": [
+    {
+     "can": "Bính",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Bính",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Bính",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Quý",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Quý",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Quý",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Huynh Đệ"
+    }
+   ]
+  },
+  "001001": {
+   "thuong_quai": "Cấn",
+   "ha_quai": "Cấn",
+   "cung": "Cấn",
+   "ngu_hanh_cung": "Thổ",
+   "the_he": "Bát thuần",
+   "the": 6,
+   "ung": 3,
+   "hao": [
+    {
+     "can": "Bính",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Bính",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Bính",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Bính",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Bính",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Bính",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Quan Quỷ"
+    }
+   ]
+  },
+  "001010": {
+   "thuong_quai": "Khảm",
+   "ha_quai": "Cấn",
+   "cung": "Đoài",
+   "ngu_hanh_cung": "Kim",
+   "the_he": "Tứ thế",
+   "the": 4,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Bính",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Bính",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Bính",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Tử Tôn"
+    }
+   ]
+  },
+  "001011": {
+   "thuong_quai": "Tốn",
+   "ha_quai": "Cấn",
+   "cung": "Cấn",
+   "ngu_hanh_cung": "Thổ",
+   "the_he": "Quy hồn",
+   "the": 3,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Bính",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Bính",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Bính",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Tân",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Tân",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Tân",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Quan Quỷ"
+    }
+   ]
+  },
+  "001100": {
+   "thuong_quai": "Chấn",
+   "ha_quai": "Cấn",
+   "cung": "Đoài",
+   "ngu_hanh_cung": "Kim",
+   "the_he": "Du hồn",
+   "the": 4,
+   "ung": 1,
+   "hao": [
+    {
+     "can": "Bính",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Bính",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Bính",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    }
+   ]
+  },
+  "001101": {
+   "thuong_quai": "Ly",
+   "ha_quai": "Cấn",
+   "cung": "Ly",
+   "ngu_hanh_cung": "Hỏa",
+   "the_he": "Nhất thế",
+   "the": 1,
+   "ung": 4,
+   "hao": [
+    {
+     "can": "Bính",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Bính",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Bính",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Huynh Đệ"
+    }
+   ]
+  },
+  "001110": {
+   "thuong_quai": "Đoài",
+   "ha_quai": "Cấn",
+   "cung": "Đoài",
+   "ngu_hanh_cung": "Kim",
+   "the_he": "Tam thế",
+   "the": 3,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Bính",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Bính",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Bính",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    }
+   ]
+  },
+  "001111": {
+   "thuong_quai": "Càn",
+   "ha_quai": "Cấn",
+   "cung": "Càn",
+   "ngu_hanh_cung": "Kim",
+   "the_he": "Nhị thế",
+   "the": 2,
+   "ung": 5,
+   "hao": [
+    {
+     "can": "Bính",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Bính",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Bính",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    }
+   ]
+  },
+  "010000": {
+   "thuong_quai": "Khôn",
+   "ha_quai": "Khảm",
+   "cung": "Khảm",
+   "ngu_hanh_cung": "Thủy",
+   "the_he": "Quy hồn",
+   "the": 3,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Mậu",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Quý",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Quý",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Quý",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Phụ Mẫu"
+    }
+   ]
+  },
+  "010001": {
+   "thuong_quai": "Cấn",
+   "ha_quai": "Khảm",
+   "cung": "Ly",
+   "ngu_hanh_cung": "Hỏa",
+   "the_he": "Tứ thế",
+   "the": 4,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Mậu",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Bính",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Bính",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Bính",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Phụ Mẫu"
+    }
+   ]
+  },
+  "010010": {
+   "thuong_quai": "Khảm",
+   "ha_quai": "Khảm",
+   "cung": "Khảm",
+   "ngu_hanh_cung": "Thủy",
+   "the_he": "Bát thuần",
+   "the": 6,
+   "ung": 3,
+   "hao": [
+    {
+     "can": "Mậu",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Huynh Đệ"
+    }
+   ]
+  },
+  "010011": {
+   "thuong_quai": "Tốn",
+   "ha_quai": "Khảm",
+   "cung": "Ly",
+   "ngu_hanh_cung": "Hỏa",
+   "the_he": "Ngũ thế",
+   "the": 5,
+   "ung": 2,
+   "hao": [
+    {
+     "can": "Mậu",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Tân",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Tân",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Tân",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Phụ Mẫu"
+    }
+   ]
+  },
+  "010100": {
+   "thuong_quai": "Chấn",
+   "ha_quai": "Khảm",
+   "cung": "Chấn",
+   "ngu_hanh_cung": "Mộc",
+   "the_he": "Nhị thế",
+   "the": 2,
+   "ung": 5,
+   "hao": [
+    {
+     "can": "Mậu",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Canh",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Canh",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    }
+   ]
+  },
+  "010101": {
+   "thuong_quai": "Ly",
+   "ha_quai": "Khảm",
+   "cung": "Ly",
+   "ngu_hanh_cung": "Hỏa",
+   "the_he": "Tam thế",
+   "the": 3,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Mậu",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Huynh Đệ"
+    }
+   ]
+  },
+  "010110": {
+   "thuong_quai": "Đoài",
+   "ha_quai": "Khảm",
+   "cung": "Đoài",
+   "ngu_hanh_cung": "Kim",
+   "the_he": "Nhất thế",
+   "the": 1,
+   "ung": 4,
+   "hao": [
+    {
+     "can": "Mậu",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    }
+   ]
+  },
+  "010111": {
+   "thuong_quai": "Càn",
+   "ha_quai": "Khảm",
+   "cung": "Ly",
+   "ngu_hanh_cung": "Hỏa",
+   "the_he": "Du hồn",
+   "the": 4,
+   "ung": 1,
+   "hao": [
+    {
+     "can": "Mậu",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Tử Tôn"
+    }
+   ]
+  },
+  "011000": {
+   "thuong_quai": "Khôn",
+   "ha_quai": "Tốn",
+   "cung": "Chấn",
+   "ngu_hanh_cung": "Mộc",
+   "the_he": "Tứ thế",
+   "the": 4,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Tân",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Tân",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Tân",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Quý",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Quý",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Quý",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Quan Quỷ"
+    }
+   ]
+  },
+  "011001": {
+   "thuong_quai": "Cấn",
+   "ha_quai": "Tốn",
+   "cung": "Tốn",
+   "ngu_hanh_cung": "Mộc",
+   "the_he": "Quy hồn",
+   "the": 3,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Tân",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Tân",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Tân",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Bính",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Bính",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Bính",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Huynh Đệ"
+    }
+   ]
+  },
+  "011010": {
+   "thuong_quai": "Khảm",
+   "ha_quai": "Tốn",
+   "cung": "Chấn",
+   "ngu_hanh_cung": "Mộc",
+   "the_he": "Ngũ thế",
+   "the": 5,
+   "ung": 2,
+   "hao": [
+    {
+     "can": "Tân",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Tân",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Tân",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Phụ Mẫu"
+    }
+   ]
+  },
+  "011011": {
+   "thuong_quai": "Tốn",
+   "ha_quai": "Tốn",
+   "cung": "Tốn",
+   "ngu_hanh_cung": "Mộc",
+   "the_he": "Bát thuần",
+   "the": 6,
+   "ung": 3,
+   "hao": [
+    {
+     "can": "Tân",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Tân",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Tân",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Tân",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Tân",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Tân",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Huynh Đệ"
+    }
+   ]
+  },
+  "011100": {
+   "thuong_quai": "Chấn",
+   "ha_quai": "Tốn",
+   "cung": "Chấn",
+   "ngu_hanh_cung": "Mộc",
+   "the_he": "Tam thế",
+   "the": 3,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Tân",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Tân",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Tân",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Canh",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    }
+   ]
+  },
+  "011101": {
+   "thuong_quai": "Ly",
+   "ha_quai": "Tốn",
+   "cung": "Ly",
+   "ngu_hanh_cung": "Hỏa",
+   "the_he": "Nhị thế",
+   "the": 2,
+   "ung": 5,
+   "hao": [
+    {
+     "can": "Tân",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Tân",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Tân",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Huynh Đệ"
+    }
+   ]
+  },
+  "011110": {
+   "thuong_quai": "Đoài",
+   "ha_quai": "Tốn",
+   "cung": "Chấn",
+   "ngu_hanh_cung": "Mộc",
+   "the_he": "Du hồn",
+   "the": 4,
+   "ung": 1,
+   "hao": [
+    {
+     "can": "Tân",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Tân",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Tân",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    }
+   ]
+  },
+  "011111": {
+   "thuong_quai": "Càn",
+   "ha_quai": "Tốn",
+   "cung": "Càn",
+   "ngu_hanh_cung": "Kim",
+   "the_he": "Nhất thế",
+   "the": 1,
+   "ung": 4,
+   "hao": [
+    {
+     "can": "Tân",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Tân",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Tân",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    }
+   ]
+  },
+  "100000": {
+   "thuong_quai": "Khôn",
+   "ha_quai": "Chấn",
+   "cung": "Khôn",
+   "ngu_hanh_cung": "Thổ",
+   "the_he": "Nhất thế",
+   "the": 1,
+   "ung": 4,
+   "hao": [
+    {
+     "can": "Canh",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Canh",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Quý",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Quý",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Quý",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Tử Tôn"
+    }
+   ]
+  },
+  "100001": {
+   "thuong_quai": "Cấn",
+   "ha_quai": "Chấn",
+   "cung": "Tốn",
+   "ngu_hanh_cung": "Mộc",
+   "the_he": "Du hồn",
+   "the": 4,
+   "ung": 1,
+   "hao": [
+    {
+     "can": "Canh",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Canh",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Bính",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Bính",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Bính",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Huynh Đệ"
+    }
+   ]
+  },
+  "100010": {
+   "thuong_quai": "Khảm",
+   "ha_quai": "Chấn",
+   "cung": "Khảm",
+   "ngu_hanh_cung": "Thủy",
+   "the_he": "Nhị thế",
+   "the": 2,
+   "ung": 5,
+   "hao": [
+    {
+     "can": "Canh",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Canh",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Huynh Đệ"
+    }
+   ]
+  },
+  "100011": {
+   "thuong_quai": "Tốn",
+   "ha_quai": "Chấn",
+   "cung": "Tốn",
+   "ngu_hanh_cung": "Mộc",
+   "the_he": "Tam thế",
+   "the": 3,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Canh",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Canh",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Tân",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Tân",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Tân",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Huynh Đệ"
+    }
+   ]
+  },
+  "100100": {
+   "thuong_quai": "Chấn",
+   "ha_quai": "Chấn",
+   "cung": "Chấn",
+   "ngu_hanh_cung": "Mộc",
+   "the_he": "Bát thuần",
+   "the": 6,
+   "ung": 3,
+   "hao": [
+    {
+     "can": "Canh",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Canh",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Canh",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Canh",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    }
+   ]
+  },
+  "100101": {
+   "thuong_quai": "Ly",
+   "ha_quai": "Chấn",
+   "cung": "Tốn",
+   "ngu_hanh_cung": "Mộc",
+   "the_he": "Ngũ thế",
+   "the": 5,
+   "ung": 2,
+   "hao": [
+    {
+     "can": "Canh",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Canh",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Tử Tôn"
+    }
+   ]
+  },
+  "100110": {
+   "thuong_quai": "Đoài",
+   "ha_quai": "Chấn",
+   "cung": "Chấn",
+   "ngu_hanh_cung": "Mộc",
+   "the_he": "Quy hồn",
+   "the": 3,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Canh",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Canh",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    }
+   ]
+  },
+  "100111": {
+   "thuong_quai": "Càn",
+   "ha_quai": "Chấn",
+   "cung": "Tốn",
+   "ngu_hanh_cung": "Mộc",
+   "the_he": "Tứ thế",
+   "the": 4,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Canh",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Canh",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    }
+   ]
+  },
+  "101000": {
+   "thuong_quai": "Khôn",
+   "ha_quai": "Ly",
+   "cung": "Khảm",
+   "ngu_hanh_cung": "Thủy",
+   "the_he": "Du hồn",
+   "the": 4,
+   "ung": 1,
+   "hao": [
+    {
+     "can": "Kỷ",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Quý",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Quý",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Quý",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Phụ Mẫu"
+    }
+   ]
+  },
+  "101001": {
+   "thuong_quai": "Cấn",
+   "ha_quai": "Ly",
+   "cung": "Cấn",
+   "ngu_hanh_cung": "Thổ",
+   "the_he": "Nhất thế",
+   "the": 1,
+   "ung": 4,
+   "hao": [
+    {
+     "can": "Kỷ",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Bính",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Bính",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Bính",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Quan Quỷ"
+    }
+   ]
+  },
+  "101010": {
+   "thuong_quai": "Khảm",
+   "ha_quai": "Ly",
+   "cung": "Khảm",
+   "ngu_hanh_cung": "Thủy",
+   "the_he": "Tam thế",
+   "the": 3,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Kỷ",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Huynh Đệ"
+    }
+   ]
+  },
+  "101011": {
+   "thuong_quai": "Tốn",
+   "ha_quai": "Ly",
+   "cung": "Tốn",
+   "ngu_hanh_cung": "Mộc",
+   "the_he": "Nhị thế",
+   "the": 2,
+   "ung": 5,
+   "hao": [
+    {
+     "can": "Kỷ",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Tân",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Tân",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Tân",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Huynh Đệ"
+    }
+   ]
+  },
+  "101100": {
+   "thuong_quai": "Chấn",
+   "ha_quai": "Ly",
+   "cung": "Khảm",
+   "ngu_hanh_cung": "Thủy",
+   "the_he": "Ngũ thế",
+   "the": 5,
+   "ung": 2,
+   "hao": [
+    {
+     "can": "Kỷ",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Canh",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Canh",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Quan Quỷ"
+    }
+   ]
+  },
+  "101101": {
+   "thuong_quai": "Ly",
+   "ha_quai": "Ly",
+   "cung": "Ly",
+   "ngu_hanh_cung": "Hỏa",
+   "the_he": "Bát thuần",
+   "the": 6,
+   "ung": 3,
+   "hao": [
+    {
+     "can": "Kỷ",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Huynh Đệ"
+    }
+   ]
+  },
+  "101110": {
+   "thuong_quai": "Đoài",
+   "ha_quai": "Ly",
+   "cung": "Khảm",
+   "ngu_hanh_cung": "Thủy",
+   "the_he": "Tứ thế",
+   "the": 4,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Kỷ",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Quan Quỷ"
+    }
+   ]
+  },
+  "101111": {
+   "thuong_quai": "Càn",
+   "ha_quai": "Ly",
+   "cung": "Ly",
+   "ngu_hanh_cung": "Hỏa",
+   "the_he": "Quy hồn",
+   "the": 3,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Kỷ",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Tử Tôn"
+    }
+   ]
+  },
+  "110000": {
+   "thuong_quai": "Khôn",
+   "ha_quai": "Đoài",
+   "cung": "Khôn",
+   "ngu_hanh_cung": "Thổ",
+   "the_he": "Nhị thế",
+   "the": 2,
+   "ung": 5,
+   "hao": [
+    {
+     "can": "Đinh",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Quý",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Quý",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Quý",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Tử Tôn"
+    }
+   ]
+  },
+  "110001": {
+   "thuong_quai": "Cấn",
+   "ha_quai": "Đoài",
+   "cung": "Cấn",
+   "ngu_hanh_cung": "Thổ",
+   "the_he": "Tam thế",
+   "the": 3,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Đinh",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Bính",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Bính",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Bính",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Quan Quỷ"
+    }
+   ]
+  },
+  "110010": {
+   "thuong_quai": "Khảm",
+   "ha_quai": "Đoài",
+   "cung": "Khảm",
+   "ngu_hanh_cung": "Thủy",
+   "the_he": "Nhất thế",
+   "the": 1,
+   "ung": 4,
+   "hao": [
+    {
+     "can": "Đinh",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Huynh Đệ"
+    }
+   ]
+  },
+  "110011": {
+   "thuong_quai": "Tốn",
+   "ha_quai": "Đoài",
+   "cung": "Cấn",
+   "ngu_hanh_cung": "Thổ",
+   "the_he": "Du hồn",
+   "the": 4,
+   "ung": 1,
+   "hao": [
+    {
+     "can": "Đinh",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Tân",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Tân",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Tân",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Quan Quỷ"
+    }
+   ]
+  },
+  "110100": {
+   "thuong_quai": "Chấn",
+   "ha_quai": "Đoài",
+   "cung": "Đoài",
+   "ngu_hanh_cung": "Kim",
+   "the_he": "Quy hồn",
+   "the": 3,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Đinh",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Canh",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    }
+   ]
+  },
+  "110101": {
+   "thuong_quai": "Ly",
+   "ha_quai": "Đoài",
+   "cung": "Cấn",
+   "ngu_hanh_cung": "Thổ",
+   "the_he": "Tứ thế",
+   "the": 4,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Đinh",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Phụ Mẫu"
+    }
+   ]
+  },
+  "110110": {
+   "thuong_quai": "Đoài",
+   "ha_quai": "Đoài",
+   "cung": "Đoài",
+   "ngu_hanh_cung": "Kim",
+   "the_he": "Bát thuần",
+   "the": 6,
+   "ung": 3,
+   "hao": [
+    {
+     "can": "Đinh",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    }
+   ]
+  },
+  "110111": {
+   "thuong_quai": "Càn",
+   "ha_quai": "Đoài",
+   "cung": "Cấn",
+   "ngu_hanh_cung": "Thổ",
+   "the_he": "Ngũ thế",
+   "the": 5,
+   "ung": 2,
+   "hao": [
+    {
+     "can": "Đinh",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    }
+   ]
+  },
+  "111000": {
+   "thuong_quai": "Khôn",
+   "ha_quai": "Càn",
+   "cung": "Khôn",
+   "ngu_hanh_cung": "Thổ",
+   "the_he": "Tam thế",
+   "the": 3,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Giáp",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Giáp",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Giáp",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Quý",
+     "chi": "Sửu",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Quý",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Quý",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Tử Tôn"
+    }
+   ]
+  },
+  "111001": {
+   "thuong_quai": "Cấn",
+   "ha_quai": "Càn",
+   "cung": "Cấn",
+   "ngu_hanh_cung": "Thổ",
+   "the_he": "Nhị thế",
+   "the": 2,
+   "ung": 5,
+   "hao": [
+    {
+     "can": "Giáp",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Giáp",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Giáp",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Bính",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Bính",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Bính",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Quan Quỷ"
+    }
+   ]
+  },
+  "111010": {
+   "thuong_quai": "Khảm",
+   "ha_quai": "Càn",
+   "cung": "Khôn",
+   "ngu_hanh_cung": "Thổ",
+   "the_he": "Du hồn",
+   "the": 4,
+   "ung": 1,
+   "hao": [
+    {
+     "can": "Giáp",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Giáp",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Giáp",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Mậu",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Thê Tài"
+    }
+   ]
+  },
+  "111011": {
+   "thuong_quai": "Tốn",
+   "ha_quai": "Càn",
+   "cung": "Tốn",
+   "ngu_hanh_cung": "Mộc",
+   "the_he": "Nhất thế",
+   "the": 1,
+   "ung": 4,
+   "hao": [
+    {
+     "can": "Giáp",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Giáp",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Giáp",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Tân",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Tân",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Tân",
+     "chi": "Mão",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Huynh Đệ"
+    }
+   ]
+  },
+  "111100": {
+   "thuong_quai": "Chấn",
+   "ha_quai": "Càn",
+   "cung": "Khôn",
+   "ngu_hanh_cung": "Thổ",
+   "the_he": "Tứ thế",
+   "the": 4,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Giáp",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Giáp",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Giáp",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Canh",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Canh",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Canh",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    }
+   ]
+  },
+  "111101": {
+   "thuong_quai": "Ly",
+   "ha_quai": "Càn",
+   "cung": "Càn",
+   "ngu_hanh_cung": "Kim",
+   "the_he": "Quy hồn",
+   "the": 3,
+   "ung": 6,
+   "hao": [
+    {
+     "can": "Giáp",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Giáp",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Giáp",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Kỷ",
+     "chi": "Tỵ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    }
+   ]
+  },
+  "111110": {
+   "thuong_quai": "Đoài",
+   "ha_quai": "Càn",
+   "cung": "Khôn",
+   "ngu_hanh_cung": "Thổ",
+   "the_he": "Ngũ thế",
+   "the": 5,
+   "ung": 2,
+   "hao": [
+    {
+     "can": "Giáp",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Giáp",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Giáp",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Hợi",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Dậu",
+     "ngu_hanh": "Kim",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Đinh",
+     "chi": "Mùi",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Huynh Đệ"
+    }
+   ]
+  },
+  "111111": {
+   "thuong_quai": "Càn",
+   "ha_quai": "Càn",
+   "cung": "Càn",
+   "ngu_hanh_cung": "Kim",
+   "the_he": "Bát thuần",
+   "the": 6,
+   "ung": 3,
+   "hao": [
+    {
+     "can": "Giáp",
+     "chi": "Tý",
+     "ngu_hanh": "Thủy",
+     "luc_than": "Tử Tôn"
+    },
+    {
+     "can": "Giáp",
+     "chi": "Dần",
+     "ngu_hanh": "Mộc",
+     "luc_than": "Thê Tài"
+    },
+    {
+     "can": "Giáp",
+     "chi": "Thìn",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Ngọ",
+     "ngu_hanh": "Hỏa",
+     "luc_than": "Quan Quỷ"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Thân",
+     "ngu_hanh": "Kim",
+     "luc_than": "Huynh Đệ"
+    },
+    {
+     "can": "Nhâm",
+     "chi": "Tuất",
+     "ngu_hanh": "Thổ",
+     "luc_than": "Phụ Mẫu"
+    }
+   ]
+  }
+ }
+}

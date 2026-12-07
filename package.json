@@ -1,0 +1,16 @@
+{
+  "name": "huyen-hoc-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lớp tính toán tất định cho Bát Tự, Tử Vi, Kinh Dịch chuẩn Việt Nam (lớp 1) và skill cho AI luận giải (lớp 2).",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "lich": "cli/lich.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
