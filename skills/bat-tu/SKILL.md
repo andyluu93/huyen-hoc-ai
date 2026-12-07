@@ -82,7 +82,8 @@ Trước khi luận, đọc `references/doc-json.md` để hiểu từng trườ
 
 | Chế độ | Khi nào | Tệp cần đọc |
 |---|---|---|
-| Mặc định (bản ngắn, 5 mục) | Người dùng muốn xem lá số, không yêu cầu gì thêm | `doc-json.md`, `02_lam-cong-va-chinh-phan.md`, `06_mau-bao-cao-va-kiem-tra.md` |
+| **Mặc định: bản đời sống, xuất tệp HTML** | Người dùng muốn xem lá số, không yêu cầu gì thêm | `doc-json.md`, `02` đến `06`, và `07_ban-doi-song-html.md` (bố cục 7 mảng, cách lấy dữ liệu nhiều năm, cách ghép tệp bằng `mau/ghep-bao-cao.js`, nơi lưu). Kết quả là một tệp HTML được mở cho người dùng; trong chat chỉ tóm tắt và nêu điểm cần xác nhận |
+| Bản ngắn trong chat (5 mục) | Người dùng nói rõ muốn ngắn, xem nhanh | `doc-json.md`, `02_lam-cong-va-chinh-phan.md`, `06_mau-bao-cao-va-kiem-tra.md` |
 | Chuyên đề | Chỉ hỏi một việc (công việc, tiền, hôn nhân, sức khỏe, một năm) | Như mặc định, thêm tệp của chuyên đề ở bảng dưới |
 | Chuyên sâu | Người dùng nói "luận kỹ", "chuyên sâu", "đầy đủ" | Đọc hết `references/`, chạy thêm `--json-day-du` |
 

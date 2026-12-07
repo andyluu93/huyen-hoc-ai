@@ -10,3 +10,6 @@ desktop.ini
 coverage/
 .vscode/
 .idea/
+
+# Bao cao ca nhan (la so nguoi that), khong dua len GitHub
+bao_cao/
