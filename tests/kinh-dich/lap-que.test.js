@@ -24,7 +24,8 @@ const maiHoaMong = () => lapQue({
 
 test('Ca Tăng San 1: Mai Hoa 10/02/2024 ra Sơn Thủy Mông động hào 2 biến Sơn Địa Bác', () => {
   const r = maiHoaMong();
-  assert.equal(r.schema_version, 'kinh-dich/1');
+  // Cập nhật 08/12/2026: schema nâng lên kinh-dich/2 (thêm trường, giữ mọi trường cũ; docs/05_kinh-dich-hoi-dong.md mục 2).
+  assert.equal(r.schema_version, 'kinh-dich/2');
   assert.equal(r.que_chu.ten, 'Sơn Thủy Mông');
   assert.deepEqual(r.hao_dong, [2]);
   assert.equal(r.que_bien.ten, 'Sơn Địa Bác');

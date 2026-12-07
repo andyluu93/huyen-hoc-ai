@@ -65,6 +65,6 @@ CLI: `node cli/lich.js --date 1990-06-15 --time 08:05 --city "Hà Nội"`. Xem `
 2. Trung tâm Bà Rịa - Vũng Tàu đặt là Bà Rịa (Wikidata vẫn ghi Vũng Tàu); chênh kinh độ 0,03°, khoảng 7 giây giờ mặt trời.
 3. Lịch âm miền Nam 1968 đến 1975 dùng tz 7 hay tz 8: chưa có nguồn.
 4. Giờ chính thức miền Bắc trước 1955 và cả nước trước 1945: tzdata không phản ánh đủ; offset chỉ để tham khảo.
-5. Mặc định `--gio mat-troi` và đổi ngày 00:00 đã được anh duyệt ngày 07/12/2026 (in kèm phương án phụ). Quy ước dạ Tý (23:00 đến 23:59 can giờ theo ngày hôm sau) vẫn là quy ước của lớp lịch, trùng với engine Zhenyi.
+5. Mặc định `--gio mat-troi` và đổi ngày 00:00 đã được anh duyệt ngày 07/12/2026 (in kèm phương án phụ). Hai mặc định này áp dụng cho Bát Tự và Tử Vi. Riêng `cli/kinh-dich.js` dùng quy ước lập quẻ riêng (giờ đồng hồ, đổi ngày 23:00, tháng theo tiết khí): xem `docs/05_kinh-dich-hoi-dong.md`, mục 1. Quy ước dạ Tý (23:00 đến 23:59 can giờ theo ngày hôm sau) vẫn là quy ước của lớp lịch, trùng với engine Zhenyi.
 6. Đối chiếu toàn bộ mùng 1 các tháng 1900 đến 2100 với một bản port HND độc lập (ví dụ lunar-vn) chưa làm vì không cài gói; hiện chỉ có các mốc nêu trên. Chưa có nguồn độc lập cho bảng `docs/02_thang-am-lich-vn-khac-tq.md`.
 7. ΔT từ 2005 trở đi dùng đa thức dự báo của Espenak và Meeus (cho năm 2024 khoảng 74 giây); chưa đối chiếu với giá trị đo của IERS, sai số thêm ước cỡ vài giây.

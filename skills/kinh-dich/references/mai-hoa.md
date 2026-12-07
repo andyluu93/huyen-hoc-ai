@@ -1,17 +1,25 @@
 # Mai Hoa Dịch Số: lập quẻ và luận thể dụng
 
-Nguồn: tri thức phổ biến của Mai Hoa Dịch Số (Thiệu Khang Tiết, bản lưu truyền); cách lập quẻ đọc từ `lib/kinh-dich/README.md` (mục Quy ước) và `lib/kinh-dich/index.js`. Phần thể dụng, quái khí, quẻ hỗ, quẻ biến là quy tắc phổ biến, không chuyển từ protocol V10 (V10 chỉ dành cho Lục Hào).
+Nguồn: tri thức phổ biến của Mai Hoa Dịch Số (Thiệu Khang Tiết, bản lưu truyền); cách lập quẻ theo `docs/05_kinh-dich-hoi-dong.md` mục 1, 2 (căn cứ: trả lời của P ngày 07/12/2026 và bản cũ `luan-que-kinh-dich`), đối chiếu `lib/kinh-dich/index.js`, `lib/kinh-dich/quy-uoc-lich.js` bản đang làm ngày 08/12/2026. Phần thể dụng, quái khí, quẻ hỗ, quẻ biến là quy tắc phổ biến, không chuyển từ protocol V10 (V10 chỉ dành cho Lục Hào).
 
 ## 1. Cách engine lập quẻ
 
-- `mai-hoa-thoi-gian`: thượng quái = (số chi năm âm + tháng âm + ngày âm) chia 8 lấy dư; hạ quái = (tổng trên + số chi giờ) chia 8; hào động = tổng đó chia 6; dư 0 lấy 8 (quái) hoặc 6 (hào). Số chi: Tý 1 đến Hợi 12. Âm lịch là âm lịch Việt Nam của ngày trên đồng hồ.
-- `mai-hoa-so`: số đầu ra thượng quái, số sau ra hạ quái (chia 8); hào động = (tổng hai số + số chi giờ) chia 6, hoặc số thứ ba chia 6 nếu nhập ba số.
-- Số Tiên Thiên: Càn 1, Đoài 2, Ly 3, Chấn 4, Tốn 5, Khảm 6, Cấn 7, Khôn 8.
-- Từng bước tính in ở `cach_lap.phep_tinh`. Khi trình bày, chép lại các dòng này, không tự tính lại.
+Thứ tự ưu tiên khi lập quẻ Mai Hoa: hỏi 2 số trước; lập theo thời gian là lựa chọn phụ.
 
-Điểm chưa chốt (README, "Cần chuyên gia xác nhận", điểm 3): có cộng số giờ vào hào động khi chỉ có hai số hay không (CLI hiện có cộng, `phep_tinh.hao_dong` ghi rõ); tháng nhuận dùng như tháng thường (có `canh_bao`). Gặp hai trường hợp này thì nói cho người dùng biết.
+- `mai-hoa-so` (cách chính): người dùng cho 2 số bất kỳ. Số đầu ra thượng quái, số sau ra hạ quái (chia 8 lấy dư); hào động = (tổng hai số + số chi giờ) chia 6. Nhập 3 số thì số thứ ba chia 6 ra hào động, không cộng số giờ. Số bằng 0: phép chia dư 0, engine lấy 8 (quái Khôn) hoặc 6 (hào Thượng) như bản cũ và ghi một dòng `canh_bao`, không báo lỗi.
+- `day-so`: người dùng cho một dãy chữ số liền nhau (từ 2 chữ số). Dãy chia đôi; số chữ số lẻ thì nửa sau dài hơn một chữ số. Tổng chữ số nửa đầu ra thượng quái, tổng chữ số nửa sau ra hạ quái (chia 8), tổng hai nửa chia 6 ra hào động; không cộng số giờ. Tổng bằng 0 thì lấy 8.
+- `mai-hoa-thoi-gian` (lựa chọn phụ): thượng quái = (số chi năm + số tháng + số ngày) chia 8 lấy dư; hạ quái = (tổng trên + số chi giờ) chia 8; hào động = tổng đó chia 6. Mặc định:
+  - Số tháng là thứ tự tháng tiết khí: tháng Dần là 1, tháng Sửu là 12. Không dùng số tháng âm lịch, nên không còn vướng tháng nhuận.
+  - Số ngày là ngày âm lịch Việt Nam của ngày lập quẻ. Với mốc đổi ngày 23:00, gieo trong 23:00 đến 23:59 thì lấy ngày âm lịch của hôm sau.
+  - Số năm là số của chi năm, năm đổi ở Lập Xuân. Đây là chốt tạm, chờ chuyên gia xác nhận.
+  - Giờ là giờ đồng hồ.
+  - Cờ đổi: `--thang am-lich` (số tháng âm lịch như bản cũ; tháng nhuận dùng số tháng trước nó, có `canh_bao`), `--nam am-lich` (năm đổi ở mùng 1 Tết), `--gio mat-troi`, `--doi-ngay 00`.
+- Dư 0 lấy 8 (quái) hoặc 6 (hào). Số chi: Tý 1 đến Hợi 12. Số Tiên Thiên: Càn 1, Đoài 2, Ly 3, Chấn 4, Tốn 5, Khảm 6, Cấn 7, Khôn 8.
+- Từng bước tính in ở `cach_lap.phep_tinh`; quy ước đã dùng in ở `cach_lap.quy_uoc` và `quy_uoc`. Khi trình bày, chép lại các dòng này, không tự tính lại.
 
-Giờ chi quyết định quẻ. Nếu `lich.canh_bao` có `canh_gio_dong_ho_khac_mat_troi` hoặc `gan_ranh_canh_gio`, quẻ có thể khác hẳn: hỏi người dùng dùng giờ đồng hồ hay giờ mặt trời thực (mặc định engine là mặt trời thực), chạy lại với `--gio dong-ho` nếu họ chọn giờ đồng hồ, và nói rõ đang luận theo khẩu kính nào.
+Điểm chưa chốt, gặp thì nói cho người dùng biết: có cộng số giờ vào hào động khi chỉ có hai số hay không (engine hiện có cộng, `phep_tinh.hao_dong` ghi rõ); mốc đổi năm của Mai Hoa theo thời gian (Lập Xuân hay mùng 1 Tết).
+
+Giờ chi quyết định quẻ ở `mai-hoa-thoi-gian` và ở `mai-hoa-so` nhập hai số. Nếu `lich.canh_bao` có `khau_kinh_gio_ty` hoặc `gan_ranh_canh_gio`, quẻ có thể khác hẳn: hỏi người dùng chốt giờ gieo, và nói rõ đang luận theo quy ước nào (đọc `quy_uoc`).
 
 ## 2. Thể và Dụng
 
@@ -58,7 +66,7 @@ Chỉ nêu khả năng (xem `ung-ky.md`, mục 1). Căn cứ thường dùng: th
 
 ## 6. Kết hợp lớp Lục Hào trên cùng quẻ
 
-JSON Mai Hoa vẫn có `hao[]` nạp giáp, lục thân, vượng suy. Có thể dùng thêm dụng thần Lục Hào (chạy kèm `--cau-hoi`) như lớp bổ sung. Khi hai lớp cho kết luận khác nhau: nêu cả hai, nói rõ lớp nào là chính (với quẻ lập theo Mai Hoa, thể dụng là chính), không trộn thành một kết luận mơ hồ.
+JSON Mai Hoa vẫn có `hao[]` nạp giáp, lục thân, vượng suy. Người dùng muốn thì luận thêm lớp Lục Hào trên cùng quẻ bằng hội đồng 8 sư phụ (`../hoi-dong/QUY-TRINH.md`, mục 10), hoặc bằng bản xem nhanh (chạy kèm `--cau-hoi`). Khi hai lớp cho kết luận khác nhau: nêu cả hai, nói rõ lớp nào là chính (với quẻ lập theo Mai Hoa, thể dụng là chính), không trộn thành một kết luận mơ hồ.
 
 ## 7. Tượng bát quái (gợi ý, viết gọn)
 

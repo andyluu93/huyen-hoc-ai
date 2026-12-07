@@ -21,7 +21,10 @@ test('Ca Mông: Mai Hoa theo thời gian 10/02/2024 12:00 Hà Nội ra Sơn Th�
   // âm lịch mùng 1 tháng Giêng năm Giáp Thìn, giờ Ngọ, ngày Giáp Thìn, nguyệt kiến Bính Dần. Ở đây các giá trị đó do lớp lịch tính.
   const { ma, json } = chay('--phuong-phap', 'mai-hoa-thoi-gian', '--date', '2024-02-10', '--time', '12:00', '--city', 'Hà Nội', '--cau-hoi', 'cau-tai');
   assert.equal(ma, 0);
-  assert.equal(json.schema_version, 'kinh-dich/1');
+  // Cập nhật 08/12/2026: schema nâng lên kinh-dich/2. Mặc định mới của CLI là giờ đồng hồ, đổi ngày 23:00
+  // (docs/05_kinh-dich-hoi-dong.md mục 1); ca 12:00 này không đổi kết quả. dau_vao.am_lich vẫn là âm lịch thật của ngày lập quẻ;
+  // số tháng và chi năm dùng để tính nằm ở dau_vao.mai_hoa (ở đây tháng tiết khí 1 trùng tháng âm 1).
+  assert.equal(json.schema_version, 'kinh-dich/2');
   assert.deepEqual(json.dau_vao.am_lich, { nam_chi: 'Thìn', thang: 1, ngay: 1, thang_nhuan: false });
   assert.equal(json.dau_vao.gio_chi, 'Ngọ');
   assert.deepEqual(json.nguyet_kien, { can: 'Bính', chi: 'Dần', ngu_hanh: 'Mộc' });

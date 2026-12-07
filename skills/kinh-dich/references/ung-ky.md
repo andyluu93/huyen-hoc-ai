@@ -8,6 +8,7 @@ Nguồn: nguyên tắc ứng kỳ phổ biến trong Tăng San Bốc Dịch, B�
 - Nêu 1 đến 3 mốc, mỗi mốc có: dạng (ngày chi, tháng chi, hoặc khoảng thời gian), căn cứ (trường JSON và quy tắc), sự việc có thể xảy ra.
 - Căn cứ chỉ thuộc các loại: nhật thần, nguyệt kiến, xung, hợp, xuất không (điền không, xung không), xung mộ, lâm trực (gặp đúng chi), phục thần xuất, tam hợp đủ cục.
 - Không khẳng định một ngày dương lịch cụ thể. Nếu người dùng muốn biết "ngày Ngọ gần nhất là ngày nào", chỉ nêu khi đã kiểm bằng lớp lịch, ví dụ `node "<thư mục skill>/chay.js" lich --date 2026-12-10 --time 12:00 --city "Hà Nội"` và đọc `tu_tru.ngay`; vẫn ghi là mốc tham khảo.
+- Mốc theo tháng (tháng Dần, tháng Mão...): quy đổi sang khoảng ngày dương lịch bằng `thang_tiet_khi_sap_toi` trong JSON (khối "LỊCH THÁNG TIẾT KHÍ" trong văn bản). Không tự tính ngày tiết khí. Quẻ chạy với `--thang am-lich` thì không có bảng này: chỉ nêu tên tháng.
 - Cấm dạng mơ hồ không có căn cứ: "tuần sau", "sớm thôi".
 - Ứng kỳ phải nằm trong mốc thời gian câu hỏi. Mốc người dùng hỏi là 1 tháng thì không đưa "tháng Tý" cách nửa năm làm mốc chính.
 
