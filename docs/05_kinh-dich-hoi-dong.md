@@ -15,7 +15,7 @@ Căn cứ:
 | Nguyệt kiến Lục Hào | Tiết khí | `--thang am-lich` (tái hiện bản cũ: số tháng âm, tháng nhuận dùng số tháng trước, can tháng theo năm âm) | P |
 | Số tháng Mai Hoa theo thời gian | Tháng tiết khí (tháng Dần là 1 ... tháng Sửu là 12) | `--thang am-lich` | P |
 | Số ngày Mai Hoa | Ngày âm lịch Việt Nam; khi đổi ngày 23:00 và gieo trong 23:00 đến 23:59 thì lấy ngày âm lịch của hôm sau | | P; bản cũ |
-| Số năm Mai Hoa | Chi năm đổi ở Lập Xuân | `--nam am-lich` (đổi ở mùng 1 Tết) | Chốt tạm, P chưa trả lời |
+| Số năm Mai Hoa | Chi năm đổi ở Lập Xuân | `--nam am-lich` (đổi ở mùng 1 Tết) | Chốt ngày 08/12/2026 (anh giao tự chốt): tháng đã tính theo tiết khí (P chốt), nên năm cũng đổi ở Lập Xuân để năm và tháng cùng một hệ; đổi năm ở Tết thì giữa Tết và Lập Xuân sẽ có "tháng Chạp của năm mới" hoặc "tháng Giêng của năm cũ" |
 | Nơi gieo | Không bắt buộc khi dùng giờ đồng hồ: mặc định múi giờ Việt Nam (UTC+7). `--gio mat-troi` thì bắt buộc `--city` hoặc `--lon` | | Bản cũ không hỏi nơi gieo |
 
 Các mặc định của Bát Tự và Tử Vi (giờ mặt trời thực, đổi ngày 00:00) KHÔNG đổi. Không sửa `lib/lich/`: quy ước trên thực hiện ở `cli/kinh-dich.js` và `lib/kinh-dich/` bằng cách gọi API sẵn có của `lib/lich` (kể cả gọi thêm cho ngày hôm sau để lấy ngày âm lịch).
@@ -117,7 +117,7 @@ Sau hai lần chạy hội đồng (quẻ mẫu và một quẻ hỏi giá cả 
 
 Mở rộng của engine, chờ P xác nhận: hồi đầu sinh tính như hào động sinh, hồi đầu khắc tính như bị khắc.
 
-P trả lời lần 2 (cùng ngày, sau 5 câu hỏi thêm; P trả lời 3 câu trước, câu ám động kèm nhập mộ trả lời sau, câu mốc năm Mai Hoa chưa trả lời):
+P trả lời lần 2 (cùng ngày, sau 5 câu hỏi thêm; P trả lời 3 câu trước, câu ám động kèm nhập mộ trả lời sau, câu mốc năm Mai Hoa P không trả lời, anh giao tự chốt: Lập Xuân, xem mục 1):
 
 | Chỗ | P trả lời | Engine |
 |---|---|---|

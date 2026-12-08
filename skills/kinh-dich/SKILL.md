@@ -106,7 +106,7 @@ Quy ước lịch riêng của Kinh Dịch (Bát Tự, Tử Vi không dùng các
 
 - Chỉ thêm cờ đổi khi người dùng yêu cầu. Khi đổi, nói rõ đang luận theo quy ước nào.
 - JSON có khối `quy_uoc` ghi quẻ đang tính theo quy ước nào; khối văn bản có mục "QUY ƯỚC LỊCH". Đọc trước khi luận.
-- Mốc đổi năm ở Lập Xuân là chốt tạm, chờ chuyên gia xác nhận (`docs/05_kinh-dich-hoi-dong.md`, mục 1). Lập quẻ Mai Hoa theo thời gian vào khoảng giữa mùng 1 Tết và Lập Xuân thì hai cách tính năm cho quẻ khác nhau: báo người dùng.
+- Mốc đổi năm ở Lập Xuân đã chốt ngày 08/12/2026 để năm khớp với tháng tiết khí (`docs/05_kinh-dich-hoi-dong.md`, mục 1). Lập quẻ Mai Hoa theo thời gian vào khoảng giữa mùng 1 Tết và Lập Xuân: nói rõ quẻ tính năm theo Lập Xuân; người dùng quen tính theo Tết thì chạy lại với `--nam am-lich`.
 - Trước khi luận, đọc `canh_bao` và `lich.canh_bao`. Gieo trong giờ Tý (23:00 đến 00:59) hoặc sát ranh canh giờ, sát tiết lệnh: báo người dùng. Với Mai Hoa theo thời gian, giờ chi đổi là quẻ đổi; phải hỏi chốt giờ rồi mới luận.
 
 ## 4. Quy tắc cứng

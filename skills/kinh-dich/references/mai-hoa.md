@@ -11,13 +11,13 @@ Thứ tự ưu tiên khi lập quẻ Mai Hoa: hỏi 2 số trước; lập theo 
 - `mai-hoa-thoi-gian` (lựa chọn phụ): thượng quái = (số chi năm + số tháng + số ngày) chia 8 lấy dư; hạ quái = (tổng trên + số chi giờ) chia 8; hào động = tổng đó chia 6. Mặc định:
   - Số tháng là thứ tự tháng tiết khí: tháng Dần là 1, tháng Sửu là 12. Không dùng số tháng âm lịch, nên không còn vướng tháng nhuận.
   - Số ngày là ngày âm lịch Việt Nam của ngày lập quẻ. Với mốc đổi ngày 23:00, gieo trong 23:00 đến 23:59 thì lấy ngày âm lịch của hôm sau.
-  - Số năm là số của chi năm, năm đổi ở Lập Xuân. Đây là chốt tạm, chờ chuyên gia xác nhận.
+  - Số năm là số của chi năm, năm đổi ở Lập Xuân (chốt ngày 08/12/2026 cho khớp tháng tiết khí).
   - Giờ là giờ đồng hồ.
   - Cờ đổi: `--thang am-lich` (số tháng âm lịch như bản cũ; tháng nhuận dùng số tháng trước nó, có `canh_bao`), `--nam am-lich` (năm đổi ở mùng 1 Tết), `--gio mat-troi`, `--doi-ngay 00`.
 - Dư 0 lấy 8 (quái) hoặc 6 (hào). Số chi: Tý 1 đến Hợi 12. Số Tiên Thiên: Càn 1, Đoài 2, Ly 3, Chấn 4, Tốn 5, Khảm 6, Cấn 7, Khôn 8.
 - Từng bước tính in ở `cach_lap.phep_tinh`; quy ước đã dùng in ở `cach_lap.quy_uoc` và `quy_uoc`. Khi trình bày, chép lại các dòng này, không tự tính lại.
 
-Điểm chưa chốt, gặp thì nói cho người dùng biết: có cộng số giờ vào hào động khi chỉ có hai số hay không (engine hiện có cộng, `phep_tinh.hao_dong` ghi rõ); mốc đổi năm của Mai Hoa theo thời gian (Lập Xuân hay mùng 1 Tết).
+Điểm chưa chốt, gặp thì nói cho người dùng biết: có cộng số giờ vào hào động khi chỉ có hai số hay không (engine hiện có cộng, `phep_tinh.hao_dong` ghi rõ).
 
 Giờ chi quyết định quẻ ở `mai-hoa-thoi-gian` và ở `mai-hoa-so` nhập hai số. Nếu `lich.canh_bao` có `khau_kinh_gio_ty` hoặc `gan_ranh_canh_gio`, quẻ có thể khác hẳn: hỏi người dùng chốt giờ gieo, và nói rõ đang luận theo quy ước nào (đọc `quy_uoc`).
 
