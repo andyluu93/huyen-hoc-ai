@@ -1,4 +1,4 @@
-// Ba quy tắc chấm vượng suy theo trả lời của P ngày 08/12/2026 (docs/05_kinh-dich-hoi-dong.md, mục 7):
+// Quy tắc chấm vượng suy theo trả lời của P ngày 08/12/2026, hai lần (docs/05_kinh-dich-hoi-dong.md, mục 7):
 // tuần không khi lâm nguyệt hoặc lâm nhật; phục thần vượng khi phi thần bị nguyệt phá; nhập mộ tại nhật thần.
 
 import { test } from 'node:test';
@@ -30,19 +30,44 @@ test('Phục thần không được tháng sinh vượng thì không áp quy t�
   assert.ok(!p.trang_thai.some((t) => t.includes('chờ ngày')));
 });
 
+const ket = (...a) => xetNhatMoTheoP(...a)?.ket;
+
 test('Nhật mộ: có sinh vượng thì chờ xuất mộ; hưu tù bị hào động tiết khắc thì bỏ', () => {
   // Tý Thủy tháng Tý: Vượng.
-  assert.equal(xetNhatMoTheoP({ chi: 'Tý', hanh: 'Thủy', dong: false, chiBien: null }, ctx, []), 'cho-xuat');
+  assert.equal(ket({ chi: 'Tý', hanh: 'Thủy', dong: false, chiBien: null }, ctx, []), 'cho-xuat');
   // Sửu Thổ tháng Tý (Tù) nhưng được hào động Ngọ Hỏa sinh.
-  assert.equal(xetNhatMoTheoP({ chi: 'Sửu', hanh: 'Thổ', dong: false, chiBien: null }, ctx, ['Ngọ']), 'cho-xuat');
+  assert.equal(ket({ chi: 'Sửu', hanh: 'Thổ', dong: false, chiBien: null }, ctx, ['Ngọ']), 'cho-xuat');
   // Tuất Thổ tháng Tý (Tù), bị hào động Thân Kim tiết khí.
-  assert.equal(xetNhatMoTheoP({ chi: 'Tuất', hanh: 'Thổ', dong: false, chiBien: null }, ctx, ['Thân']), 'bo');
+  assert.equal(ket({ chi: 'Tuất', hanh: 'Thổ', dong: false, chiBien: null }, ctx, ['Thân']), 'bo');
   // Tuất Thổ tháng Tý (Tù), bị hào động Dần Mộc khắc.
-  assert.equal(xetNhatMoTheoP({ chi: 'Tuất', hanh: 'Thổ', dong: false, chiBien: null }, ctx, ['Dần']), 'bo');
-  // Hưu tù, không có hào động tác động: P chưa nêu, giữ cách chấm theo điểm.
-  assert.equal(xetNhatMoTheoP({ chi: 'Tuất', hanh: 'Thổ', dong: false, chiBien: null }, ctx, []), null);
-  // Mở rộng của engine: hào chính là chi ngày thì không bỏ.
-  assert.equal(xetNhatMoTheoP({ chi: 'Thìn', hanh: 'Thổ', dong: false, chiBien: null }, ctx, ['Thân']), 'cho-xuat');
+  assert.equal(ket({ chi: 'Tuất', hanh: 'Thổ', dong: false, chiBien: null }, ctx, ['Dần']), 'bo');
+});
+
+test('Nhật mộ, hưu tù, không có hào động tác động: xét nhật thần sinh trợ (P lần 2)', () => {
+  // Dậu Kim tháng Mão (Tù), ngày Sửu: Sửu Thổ sinh Kim, chờ xuất mộ.
+  const kim = { chiThang: 'Mão', chiNgay: 'Sửu', tuanKhong: ['Ngọ', 'Mùi'] };
+  assert.equal(ket({ chi: 'Dậu', hanh: 'Kim', dong: false, chiBien: null }, kim, []), 'cho-xuat');
+  // Mão Mộc tháng Thân (Tử), ngày Mùi: Mộc khắc Mùi Thổ, bỏ.
+  const moc = { chiThang: 'Thân', chiNgay: 'Mùi', tuanKhong: ['Tý', 'Sửu'] };
+  assert.equal(ket({ chi: 'Mão', hanh: 'Mộc', dong: false, chiBien: null }, moc, []), 'bo');
+  const vs = vuongSuyHao({ chi: 'Mão', dong: false, chiBien: null }, moc, []);
+  assert.equal(vs.nhap_mo, 'Nhập mộ (Nhật mộ)');
+  assert.ok(vs.chi_tiet.includes('Nhật mộ (hưu tù, nhật thần không sinh trợ) -15'));
+});
+
+test('Hào trùng chi ngày là Lâm nhật, không tính nhập mộ (P lần 2)', () => {
+  const vs = vuongSuyHao({ chi: 'Thìn', dong: false, chiBien: null }, ctx, ['Thân']);
+  assert.equal(vs.nhap_mo, null);
+  assert.ok(vs.chi_tiet.includes('Lâm nhật +4'));
+});
+
+test('Hào động gặp Tuần Không: giữ lực, ghi ngày xuất không và xung không (P lần 2)', () => {
+  // Ví dụ của P: kỵ thần Thân Kim tuần không động khắc dụng thần Dần Mộc, gieo ngày Mùi.
+  const c = { chiThang: 'Tý', chiNgay: 'Mùi', tuanKhong: ['Thân', 'Dậu'] };
+  const dan = vuongSuyHao({ chi: 'Dần', dong: false, chiBien: null }, c, ['Thân']);
+  assert.ok(dan.chi_tiet.includes('Hào động Thân khắc (Thân Tuần Không: tác động chờ ngày Thân hoặc Dần) -2'));
+  const than = vuongSuyHao({ chi: 'Thân', dong: true, chiBien: 'Dậu' }, c, []);
+  assert.ok(than.chi_tiet.includes('Hào động gặp Tuần Không: tác động chờ ngày Thân (xuất không) hoặc ngày Dần (xung không)'));
 });
 
 test('vuongSuyHao: nhật mộ có sinh vượng trừ nhẹ, hưu tù bị tiết trừ nặng', () => {

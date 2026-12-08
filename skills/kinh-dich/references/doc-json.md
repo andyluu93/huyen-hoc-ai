@@ -69,7 +69,7 @@ Thứ tự khóa trong JSON thật có thể khác bảng trên.
 | `nhat_xung` | Chi hào xung nhật thần (cả hào tĩnh lẫn động). |
 | `am_dong` | Hào tĩnh bị nhật xung khi điểm nội bộ (tính tới bước xét nhật xung, sau nguyệt và nhật) không âm. |
 | `nhat_pha` | Hào tĩnh bị nhật xung khi điểm nội bộ tại bước đó âm. |
-| `nhap_mo` | `null` hoặc chuỗi "Nhập mộ (X)" / "Nhập khố (X)", X là "Nhật mộ", "Động mộ" hoặc "Hóa mộ". "Nhập khố" là khi hào đang có lực (điểm dương) lúc gặp mộ; "Nhập mộ" là khi yếu. Mộ bị nhật hoặc nguyệt xung thì engine không ghi. |
+| `nhap_mo` | `null` hoặc chuỗi "Nhập mộ (X)" / "Nhập khố (X)", X là "Nhật mộ", "Động mộ" hoặc "Hóa mộ". "Nhập khố" là khi hào còn dùng được, chờ xuất mộ; "Nhập mộ" là coi như bỏ. Nhật mộ xét theo quy tắc của P (có sinh vượng, hoặc Hưu Tù mà nhật thần sinh trợ: Nhập khố; Hưu Tù bị hào động tiết khắc, hoặc nhật thần không sinh trợ: Nhập mộ); Động mộ, Hóa mộ xét theo điểm (dương: Nhập khố). Hào trùng chi ngày là Lâm nhật, không ghi nhập mộ. Mộ bị nhật hoặc nguyệt xung thì engine không ghi. |
 | `truong_sinh` | Một trong 12 cung Trường Sinh của hành hào tính theo chi nhật thần (Trường Sinh, Mộc Dục, Quan Đới, Lâm Quan, Đế Vượng, Suy, Bệnh, Tử, Mộ, Tuyệt, Thai, Dưỡng). Thổ theo Thủy. |
 | `nguyet_lenh` | **[mới]** Một trong 5 mức "Vượng", "Tướng", "Hưu", "Tù", "Tử": hành của hào so với hành của chi tháng. Đây là thang trong sách, khác thang tổng hợp ở `vuong_suy`. Xem `vuong-suy-dong-bien.md`, mục 2. |
 | `vuong_suy` | Object: `diem` (số nguyên, thang nội bộ), `muc` ("Rất vượng", "Vượng", "Suy", "Vô khí"), `trang_thai` (mảng nhãn), `chi_tiet` (mảng chuỗi dạng "Nguyệt sinh +3"). Xem `vuong-suy-dong-bien.md`. |
