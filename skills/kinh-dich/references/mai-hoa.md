@@ -66,7 +66,7 @@ Chỉ nêu khả năng (xem `ung-ky.md`, mục 1). Căn cứ thường dùng: th
 
 ## 6. Kết hợp lớp Lục Hào trên cùng quẻ
 
-JSON Mai Hoa vẫn có `hao[]` nạp giáp, lục thân, vượng suy. Người dùng muốn thì luận thêm lớp Lục Hào trên cùng quẻ bằng hội đồng 8 sư phụ (`../hoi-dong/QUY-TRINH.md`, mục 10), hoặc bằng bản xem nhanh (chạy kèm `--cau-hoi`). Khi hai lớp cho kết luận khác nhau: nêu cả hai, nói rõ lớp nào là chính (với quẻ lập theo Mai Hoa, thể dụng là chính), không trộn thành một kết luận mơ hồ.
+JSON Mai Hoa vẫn có `hao[]` nạp giáp, lục thân, vượng suy. Người dùng muốn thì luận thêm lớp Lục Hào trên cùng quẻ bằng hội đồng 9 sư phụ (`../hoi-dong/QUY-TRINH.md`, mục 10), hoặc bằng bản xem nhanh (chạy kèm `--cau-hoi`). Khi hai lớp cho kết luận khác nhau: nêu cả hai, nói rõ lớp nào là chính (với quẻ lập theo Mai Hoa, thể dụng là chính), không trộn thành một kết luận mơ hồ.
 
 ## 7. Tượng bát quái (gợi ý, viết gọn)
 

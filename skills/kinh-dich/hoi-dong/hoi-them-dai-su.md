@@ -36,7 +36,7 @@ QUY TẮC BẮT BUỘC:
    <nguyên văn 00_du-lieu-que.txt>
 
    [KẾT LUẬN HỘI ĐỒNG]
-   <nguyên văn 10_dai-su.md, bỏ mục "Câu hỏi gợi ý">
+   <nguyên văn 11_dai-su.md (hội đồng chạy trước ngày 08/12/2026 tối là 10_dai-su.md), bỏ mục "Câu hỏi gợi ý">
 
    [CÂU HỎI FOLLOW-UP HIỆN TẠI]
    <câu hỏi mới của người dùng>

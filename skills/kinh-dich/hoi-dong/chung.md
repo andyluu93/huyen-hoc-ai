@@ -1,6 +1,6 @@
 # Quy tắc chung của hội đồng
 
-Khối dưới đây ghép vào đầu prompt của mọi sư phụ, ở cả 10 lượt (xem `QUY-TRINH.md`, mục 5).
+Khối dưới đây ghép vào đầu prompt của mọi sư phụ, ở cả 11 lượt (xem `QUY-TRINH.md`, mục 5).
 
 ## Nguồn và thay đổi
 
