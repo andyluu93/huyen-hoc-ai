@@ -104,3 +104,15 @@ Quẻ mẫu: Lục Hào `duong,am,duong-dong,am,am-dong,duong`, gieo 09:30 ngày
 | `QUY-TRINH.md` còn bước AI chính chép tay nội quái, ngoại quái | Bỏ; engine đã in mục "NỘI QUÁI, NGOẠI QUÁI" |
 
 Chưa xử lý (ghi nhận): khối "OUTPUT FORMAT" của Quyết Đoán Sư thiếu dòng "Nhàn Thần tiết khí" so với "PHẦN 4" (lỗi có sẵn trong prompt gốc, giữ nguyên văn); luật Lưỡng Hiện chưa có dòng phân xử khi hai hào cùng động và cùng có bệnh.
+
+## 7. Quy tắc chấm điểm P xác nhận ngày 08/12/2026
+
+Sau hai lần chạy hội đồng (quẻ mẫu và một quẻ hỏi giá cả trong ngày), các sư phụ cùng nêu 3 chỗ engine chấm khác sách. Anh hỏi P; P trả lời ngày 08/12/2026 như sau, engine đã sửa theo (`lib/kinh-dich/phan-tich.js`, test `tests/kinh-dich/quy-tac-p.test.js`):
+
+| Chỗ | P trả lời | Engine |
+|---|---|---|
+| Tuần Không | Hào lâm nguyệt kiến hoặc lâm nhật thần thì là Giả không | Lâm nguyệt, lâm nhật: Giả không, không trừ điểm. Các hào khác giữ cách phân theo điểm |
+| Phục thần | Phục thần được tháng sinh, tháng vượng, phi thần bị Nguyệt phá: phục thần vượng, chờ ngày để dùng | Mức "Phục hữu dụng", ghi rõ "chờ ngày"; điểm giữ nguyên |
+| Nhập mộ tại nhật thần | Xét nguyệt lệnh và hào động. Có sinh vượng thì dù nhập mộ cũng chờ thời xuất mộ để dùng. Hưu tù tại nguyệt lệnh và bị hào động tiết khí hoặc khắc chế thì bỏ | Có sinh vượng: "Nhập khố", trừ 2. Hưu tù bị tiết khắc: "Nhập mộ", trừ 15. Trường hợp khác: giữ cách phân theo điểm |
+
+Mở rộng của engine, chờ P xác nhận: hào chính là chi ngày mà nhập mộ tại ngày đó thì tính là có vượng; hồi đầu sinh tính như hào động sinh, hồi đầu khắc tính như bị khắc. Các trường hợp P chưa nêu ghi ở `lib/kinh-dich/README.md`, mục "Cần chuyên gia xác nhận", điểm 13 và 14.

@@ -200,7 +200,7 @@ test('xuatVanBan: dòng hào, phục thần, quẻ biến 6 hào, HÀO ĐỘNG �
   const q = lucHao(['duong', 'am', 'duong-dong', 'am', 'am-dong', 'duong'], ['Canh', 'Tý'], ['Bính', 'Thìn'], { loai_cau_hoi: 'cau-tai' });
   const dong = xuatVanBan(q).split('\n');
   assert.ok(dong.includes('Hào Sơ: Dương (---) Mão Mộc Quan Quỷ Chu Tước T [Rất vượng]'));
-  assert.ok(dong.includes('Hào 5: Âm (- -) Tý Thủy Thê Tài Huyền Vũ Động [Vô khí] (Tuần Không)'));
+  assert.ok(dong.includes('Hào 5: Âm (- -) Tý Thủy Thê Tài Huyền Vũ Động [Suy] (Tuần Không)'));
   assert.ok(dong.includes('Hào 4: Âm (- -) Tuất Thổ Huynh Đệ Bạch Hổ Ư [Vượng]'));
   assert.ok(dong.some((d) => d.startsWith('  → Phục Thần tại Hào 3: Tử-Thân [')));
   assert.ok(dong.includes('HÀO ĐỘNG: Hào 3, Hào 5'));
