@@ -116,3 +116,34 @@ Sau hai lần chạy hội đồng (quẻ mẫu và một quẻ hỏi giá cả 
 | Nhập mộ tại nhật thần | Xét nguyệt lệnh và hào động. Có sinh vượng thì dù nhập mộ cũng chờ thời xuất mộ để dùng. Hưu tù tại nguyệt lệnh và bị hào động tiết khí hoặc khắc chế thì bỏ | Có sinh vượng: "Nhập khố", trừ 2. Hưu tù bị tiết khắc: "Nhập mộ", trừ 15. Trường hợp khác: giữ cách phân theo điểm |
 
 Mở rộng của engine, chờ P xác nhận: hào chính là chi ngày mà nhập mộ tại ngày đó thì tính là có vượng; hồi đầu sinh tính như hào động sinh, hồi đầu khắc tính như bị khắc. Các trường hợp P chưa nêu ghi ở `lib/kinh-dich/README.md`, mục "Cần chuyên gia xác nhận", điểm 13 và 14.
+
+## 8. So sánh xem nhanh với hội đồng, và cách chọn (08/12/2026)
+
+Chạy xem nhanh 2 lần độc lập trên mỗi quẻ đã có bài hội đồng, dùng đúng dữ liệu hội đồng đã dùng (trước khi sửa 3 luật của P). Người chạy xem nhanh không đọc bài hội đồng.
+
+| Quẻ | Hội đồng | Xem nhanh lần 1 | Xem nhanh lần 2 |
+|---|---|---|---|
+| Sơn Hỏa Bí biến Phong Lôi Ích, hỏi thu nhập quý 1/2027 | Hung nhẹ; 35/65; tin cậy 6/10 | Hung; 30/70; 6/10 | Hung; 30/70; 6/10 |
+| Thủy Sơn Kiển biến Trạch Sơn Hàm, hỏi giá cả trong ngày | Hung nhẹ; 35/65; tin cậy 4/10 | Hung hóa cát; 45/55; 4/10 | Bán cát bán hung; 45/55; 5/10 |
+
+Quẻ thứ nhất: cùng dụng thần, cùng hào đại diện, cùng lý do chính; mốc thời gian trùng phần lớn (hội đồng thêm một mốc ngoài hạn hỏi). Quẻ thứ hai: cùng hướng đi và cùng khung giờ, nhưng tên mức cát hung lệch một bậc, kể cả giữa hai lần xem nhanh.
+
+Quy tắc chọn (anh duyệt ngày 08/12/2026, ghi ở `skills/kinh-dich/SKILL.md` mục 5): mặc định xem nhanh; chạy hội đồng khi người dùng yêu cầu, việc hệ trọng, hoặc xem nhanh ra "Bán cát bán hung" hay độ tin cậy từ 5/10 trở xuống. Xem nhanh thêm góc tượng pháp và trình bày phần để quyết định lên trước (`SKILL.md` mục 7). Mẫu mới chỉ có 2 quẻ: cần đo thêm khi có quẻ thật.
+
+## 9. Kiểm tra mù lớp tượng pháp (08/12/2026)
+
+Lấy quẻ đã có lời đoán của thầy và kết quả thực tế (trong `skills/kinh-dich/references/tuong-phap/08_que-mau.md`), dựng lại quẻ bằng CLI (tìm ngày có tháng, ngày can chi trùng), cho một lượt xem nhanh luận mà không được đọc lời đoán: chép bộ bảng tượng ra bản riêng đã xóa mọi dòng trích từ quẻ đang kiểm, cấm đọc `08_que-mau.md` và `90_phu-luc-nguyen-van.md`.
+
+| Quẻ | Thực tế | Máy trúng | Máy trượt |
+|---|---|---|---|
+| Quẻ 2 (hỏi sức khỏe, chưa có luật neo) | Bếp gây hại; đau chân, cổ, eo; chóng mặt; ruồi bay trước mắt | Chân, eo, đầu, mắt, bếp nhưng ở mức thấp, vừa, lẫn trong 12 mục | Xếp cao nhầm tiêu hóa, tiết niệu |
+| Quẻ 13 (hỏi xuất hành, chưa có luật neo) | Ngày Ất Dậu cầu gãy, bị thương chân | Có nêu thương ở chân (mục 8, mức vừa) | Kết luận "bình an", chọn ngày Dậu làm ngày tốt |
+| Quẻ 3 (hỏi nhà ở, neo hào động) | Trần nhà tắm phồng; ống rò hỏng sàn gỗ; sát đường lớn; áp xe răng; té ngã; túi mật | Trần, mái hư thấm (mục 1) | Sàn gỗ (hào 2 tuần không, bị loại), đường lớn, răng, té, túi mật |
+| Quẻ 5 (hỏi sức khỏe, neo hào động) | Gan, bàng quang, ho, vai, ngủ kém, dạ dày | Ho, họng (mức cao), gan (mức vừa) | Bàng quang, vai, ngủ kém và dạ dày (hào 3 tuần không, bị loại) |
+
+Kết luận: mục xếp đầu thường đúng; máy lấy lại khoảng một phần ba chi tiết của thầy. Hai lỗi chính đã sửa:
+
+- Sau quẻ 2 và 13: thêm luật neo vào hào động (sự việc neo vào hào động xếp đầu), luật an toàn (câu hỏi an toàn, sức khỏe, xuất hành phải nêu tổn thương neo vào hào động từ mức vừa trở lên, kể cả khi lý pháp nghiêng cát), giới hạn số sự việc.
+- Sau quẻ 3 và 5: luật neo chia hai hạng. Hạng 1 là hào động và quái chứa hào động; hạng 2 là hào tĩnh mang tuần không, nguyệt phá, nhật phá, nhập mộ, ám động, cùng Dụng Thần và Thế. Câu hỏi sức khỏe, nhà cửa được nêu tới 6 sự việc. Ghi ở `references/tuong-phap/07_cach-ghep.md` mục 2b, `hoi-dong/09_tuong-phap-su.md`, `SKILL.md` góc 5.
+
+Chưa kiểm lại 4 quẻ sau lần sửa thứ hai (bộ bảng đã có dòng trích từ chính các quẻ này nên không còn mù). Cần quẻ mới có kết quả thực tế để đo tiếp.

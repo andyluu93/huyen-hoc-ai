@@ -1,6 +1,6 @@
 ---
 name: kinh-dich
-description: Gieo quẻ và luận quẻ Kinh Dịch theo Lục Hào nạp giáp và Mai Hoa Dịch Số, chuẩn lịch Việt Nam. Dùng khi người dùng muốn gieo quẻ, xin quẻ, lập quẻ theo số, lập quẻ theo thời gian, nhập kết quả gieo 3 đồng xu, hoặc nhờ luận một quẻ cho câu hỏi cụ thể (tiền bạc, công việc, thi cử, giấy tờ, tình cảm, tìm đồ, xuất hành). Lục Hào mặc định luận bằng hội đồng 8 sư phụ (10 lượt), có bản xem nhanh một lượt. Mọi can chi, hào, trạng thái lấy từ dữ liệu của CLI `kinh-dich.js`; AI không tự lập quẻ, không tự tính vượng suy.
+description: Gieo quẻ và luận quẻ Kinh Dịch theo Lục Hào nạp giáp và Mai Hoa Dịch Số, chuẩn lịch Việt Nam. Dùng khi người dùng muốn gieo quẻ, xin quẻ, lập quẻ theo số, lập quẻ theo thời gian, nhập kết quả gieo 3 đồng xu, hoặc nhờ luận một quẻ cho câu hỏi cụ thể (tiền bạc, công việc, thi cử, giấy tờ, tình cảm, tìm đồ, xuất hành). Lục Hào mặc định xem nhanh (một lượt, tám góc nhìn, có tượng pháp), tự chuyển sang hội đồng 9 sư phụ (11 lượt) khi việc hệ trọng, quẻ lưng chừng hoặc người dùng yêu cầu. Mọi can chi, hào, trạng thái lấy từ dữ liệu của CLI `kinh-dich.js`; AI không tự lập quẻ, không tự tính vượng suy.
 ---
 
 # Kinh Dịch: Lục Hào và Mai Hoa
@@ -11,8 +11,9 @@ Tài liệu (đọc khi cần, không cần đọc hết mỗi lần):
 
 | File | Khi nào đọc |
 |---|---|
-| `hoi-dong/QUY-TRINH.md` | Luận Lục Hào bằng hội đồng 8 sư phụ (cách mặc định). Đọc trước khi chạy |
-| `hoi-dong/chung.md`, `hoi-dong/01_...` đến `08_...` | Quy tắc chung và prompt của từng sư phụ. Dùng theo `QUY-TRINH.md` |
+| `hoi-dong/QUY-TRINH.md` | Luận Lục Hào bằng hội đồng 9 sư phụ (khi nào dùng: mục 5). Đọc trước khi chạy |
+| `hoi-dong/chung.md`, `hoi-dong/01_...` đến `09_...` | Quy tắc chung (xem nhanh cũng dùng phần "QUY TẮC CỨNG VỀ DỮ LIỆU") và prompt của từng sư phụ |
+| `references/tuong-phap/00_muc-luc.md` | Bảng tượng (quái, hào vị, Lục Thân, Lục Thần, địa chi, trạng thái) và cách ghép tượng thành sự việc |
 | `hoi-dong/hoi-them-dai-su.md` | Người dùng hỏi tiếp sau khi hội đồng luận xong |
 | `references/doc-json.md` | Ý nghĩa từng trường JSON. Đọc lần đầu dùng skill |
 | `references/dung-than.md` | Chọn dụng thần, lưỡng hiện, phục tàng, nhàn thần tiết khí (bản xem nhanh) |
@@ -120,27 +121,38 @@ Quy ước lịch riêng của Kinh Dịch (Bát Tự, Tử Vi không dùng các
 
 ## 5. Luận Lục Hào
 
-### Mặc định: hội đồng 8 sư phụ
+### Chọn cách luận
+
+Mặc định **xem nhanh** (mục dưới). Chạy **hội đồng sư phụ** (`hoi-dong/QUY-TRINH.md`) khi có một trong các điều sau:
+
+1. Người dùng yêu cầu hội đồng, hoặc nói "luận kỹ", "luận sâu".
+2. Việc hệ trọng: tiền lớn, sức khỏe, kiện tụng, hôn nhân, quyết định khó đảo ngược. Hỏi người dùng một câu nếu chưa rõ việc có hệ trọng không.
+3. Bản xem nhanh vừa luận ra mức "Bán cát bán hung", hoặc độ tin cậy từ 5/10 trở xuống. Khi đó trình bày bản xem nhanh trước, nói rõ quẻ đang lưng chừng, rồi đề nghị chạy hội đồng (khoảng 20 đến 25 phút).
+
+Căn cứ: ngày 08/12/2026 so 4 lần xem nhanh với hội đồng trên 2 quẻ. Quẻ rõ ràng: cùng mức cát hung, cùng dụng thần, cùng lý do. Quẻ lưng chừng: hướng đi và mốc thời gian giống nhau nhưng tên mức cát hung lệch một bậc, kể cả giữa hai lần xem nhanh (`docs/05_kinh-dich-hoi-dong.md`, mục 8).
+
+### Hội đồng sư phụ
 
 Đọc và làm đúng `hoi-dong/QUY-TRINH.md`. Tóm tắt:
 
-- 8 sư phụ, 5 pha, 10 lượt: Dụng Thần Sư; rồi Tượng Quái Sư, Ngũ Hành Vượng Suy Sư, Thần Sát Sư chạy song song; rồi Cát Sĩ và Hung Sĩ tranh luận 2 vòng; rồi Quyết Đoán Sư; cuối cùng là Đại Sư.
+- 9 sư phụ, 5 pha, 11 lượt: Dụng Thần Sư; rồi Tượng Quái Sư, Ngũ Hành Vượng Suy Sư, Thần Sát Sư, Tượng Pháp Sư chạy song song; rồi Cát Sĩ và Hung Sĩ tranh luận 2 vòng; rồi Quyết Đoán Sư; cuối cùng là Đại Sư.
 - Mỗi lượt là một subagent riêng, nhận dữ liệu quẻ (`--van-ban`), câu hỏi và bài nguyên văn của các lượt trước.
-- Báo trước cho người dùng: hội đồng chạy 10 lượt nên lâu hơn bản xem nhanh.
+- Báo trước cho người dùng: hội đồng chạy 11 lượt nên lâu hơn bản xem nhanh.
 - Trình bày bài của Đại Sư, kèm đường dẫn bài từng sư phụ và 3 câu hỏi gợi ý.
 - Người dùng hỏi tiếp: dùng `hoi-dong/hoi-them-dai-su.md`, không chạy lại hội đồng.
 
-### Xem nhanh: một lượt, bảy góc nhìn
+### Xem nhanh: một lượt, tám góc nhìn
 
-Dùng khi người dùng nói muốn nhanh ("xem nhanh", "luận nhanh", "tóm tắt thôi"). Suy luận trong một lượt, lần lượt qua bảy góc nhìn (gộp từ mô hình 8 sư phụ):
+Xem nhanh vẫn phải luận đủ, chỉ gọn hơn: một lượt suy luận, đi qua tám góc nhìn gộp từ hội đồng, rồi trình bày theo mục 7 để người dùng ra quyết định được ngay. Dùng chung quy tắc dữ liệu với hội đồng: đọc thêm khối "QUY TẮC CỨNG VỀ DỮ LIỆU" trong `hoi-dong/chung.md` (bảng tra cố định, bảng giờ chi, quy ước lịch, tượng pháp, nói thẳng).
 
 1. **Dụng thần**: phân tích câu hỏi (chủ thể, việc, mục tiêu, mốc thời gian); chọn dụng thần; hào đại diện khi lưỡng hiện; phục thần khi không hiện; lập hệ dụng, nguyên, kỵ, cừu và nhàn thần tiết khí. Theo `references/dung-than.md`.
-2. **Tượng**: `que_chu`, `que_ho`, `que_bien` (tên, ý tượng ở `references/64-que-tuong.md`), `que_chu.loai`, `phan_ngam`, `phuc_ngam`, hào vị của dụng thần, Thế, Ứng.
+2. **Tượng quẻ**: `que_chu`, `que_ho`, `que_bien` (tên, ý tượng ở `references/64-que-tuong.md`), `que_chu.loai`, `phan_ngam`, `phuc_ngam`, hào vị của dụng thần, Thế, Ứng.
 3. **Vượng suy**: đọc `nguyet_kien`, `nhat_than`, `vuong_suy` và `nguyet_lenh` của dụng, nguyên, kỵ, cừu, Thế, Ứng; dòng "Hào động X sinh/khắc" trong `chi_tiet`; `tam_hop_cuc`, `tam_hinh`, `luc_hai`, `hop_xung_hao`. Theo `references/vuong-suy-dong-bien.md`.
 4. **Thần sát và động biến**: tuần không (giả, chân), nguyệt phá, nhật phá, ám động, nhập mộ; với hào động đọc `bien` (hồi đầu, tiến thoái, hóa không, phá, tuyệt, mộ, xung, hợp); `luc_than_thu`; `than_sat` (chỉ mục có `hao` không rỗng mới đáng nhắc). Tóm thành "bệnh" và "thuốc" của dụng thần.
-5. **Phe cát**: liệt kê mọi căn cứ thuận cho dụng thần và Thế.
-6. **Phe hung**: liệt kê mọi căn cứ nghịch, kể cả nhàn thần tiết khí.
-7. **Quyết đoán**: cân hai phe theo thứ tự ưu tiên (dụng thần, nhật nguyệt, hào động trước; tượng, thần sát sau); chọn mức trong thang cát hung; nêu ứng kỳ; tự phản biện (phương án dụng thần thứ hai, trạng thái nào có thể đảo kết luận, dữ liệu còn thiếu, độ tin cậy trên 10).
+5. **Tượng pháp**: đọc các hào liên quan (dụng thần, Thế, Ứng, kỵ thần, hào động) và quái có hào động thành sự việc cụ thể (người, việc, nơi chốn, bộ phận cơ thể, đồ vật) theo `references/tuong-phap/` (đọc `07_cach-ghep.md` trước, nhất là mục 2b). Đọc hào động và quái chứa hào động trước (neo hạng 1), rồi hào tĩnh mang tuần không, nguyệt phá, nhật phá, nhập mộ, ám động, cùng Dụng Thần và Thế (neo hạng 2). Chỉ giữ sự việc có từ hai tầng tượng trở lên cùng chỉ một hướng và không trái lý pháp; tối đa 5 sự việc (sức khỏe, nhà cửa: 6); ghi mức chắc.
+6. **Phe cát**: liệt kê mọi căn cứ thuận cho dụng thần và Thế.
+7. **Phe hung**: liệt kê mọi căn cứ nghịch, kể cả nhàn thần tiết khí.
+8. **Quyết đoán**: cân hai phe theo thứ tự ưu tiên (dụng thần, nhật nguyệt, hào động trước; tượng, thần sát sau); chọn mức trong thang cát hung; nêu ứng kỳ; tự phản biện (phương án dụng thần thứ hai, trạng thái nào có thể đảo kết luận, dữ liệu còn thiếu, độ tin cậy trên 10).
 
 Quẻ tĩnh (`hao_dong` rỗng, `que_bien` null): luận theo quẻ chủ, nhật nguyệt, ám động, nhật phá; ứng kỳ dựa vào xung, hợp, xuất không.
 
@@ -157,18 +169,25 @@ Theo `references/mai-hoa.md`:
 
 ## 7. Mẫu trả lời (xem nhanh và Mai Hoa)
 
-Bài của hội đồng trình bày theo `hoi-dong/QUY-TRINH.md`, mục 8. Các trường hợp còn lại:
+Bài của hội đồng trình bày theo `hoi-dong/QUY-TRINH.md`, mục 8. Xem nhanh và Mai Hoa trình bày theo thứ tự dưới đây: phần để quyết định đặt trước, phần kỹ thuật đặt sau.
 
-1. **Kết luận ngắn**: mức cát hung, một câu lý do, lời khuyên nhanh.
-2. **Quẻ**: phương pháp, thời điểm, quy ước lịch đang dùng; quẻ chủ, quẻ biến, quẻ hỗ; nhật thần, nguyệt kiến, tuần không; hào động; `canh_bao` nếu có.
-3. **Dụng thần**: chọn gì, hào nào, vì sao; hệ nguyên, kỵ, cừu.
-4. **Phân tích**: bảy góc nhìn ở mục 5 (hoặc các bước Mai Hoa ở mục 6), mỗi ý có trích trường JSON.
-5. **Ứng kỳ**: 1 đến 3 mốc dạng khả năng, có căn cứ.
-6. **Phản biện và độ tin cậy**.
-7. **Nên làm, nên tránh**.
-8. Một dòng ghi chú: "Mức vượng suy theo thang nội bộ của engine; quẻ là công cụ tham khảo."
+**Phần A: để ra quyết định** (viết bằng lời thường, người không biết Lục Hào đọc vẫn hiểu; thuật ngữ nếu dùng thì nghĩa nằm ngay trong câu):
 
-Viết dễ hiểu, giải thích thuật ngữ bằng ngữ cảnh. Bảng hào đầy đủ chỉ đưa khi người dùng muốn xem.
+1. **Trả lời thẳng**: một câu trả lời đúng điều người dùng hỏi (có hay không, tăng hay giảm, thành hay không thành, nên hay chưa nên), kèm mức cát hung, tỷ lệ cát và hung, độ tin cậy trên 10.
+2. **Vì sao**: 2 đến 4 ý, mỗi ý một câu, nói điều quẻ cho thấy bằng hình ảnh dễ hình dung.
+3. **Hình ảnh cụ thể quẻ cho thấy**: tối đa 5 sự việc (sức khỏe, nhà cửa: 6) từ góc tượng pháp (người, việc, nơi chốn, bộ phận...), neo hạng 1 đứng đầu rồi tới hạng 2 (`references/tuong-phap/07_cach-ghep.md` mục 2b), mỗi việc có mức chắc. Có sự việc xấu thì nói thẳng. Câu hỏi an toàn, sức khỏe, xuất hành: sự việc tổn thương neo vào hào động từ mức vừa trở lên phải nhắc lại ngay ở ý 1 (trả lời thẳng), kể cả khi mức chung là cát. Không có sự việc đủ chắc thì ghi vậy.
+4. **Mốc thời gian**: 1 đến 3 mốc dạng khả năng, quy ra ngày hoặc giờ đồng hồ theo các bảng được phép (khối "LỊCH THÁNG TIẾT KHÍ", bảng giờ chi). Mỗi mốc nói việc gì có thể xảy ra.
+5. **Nên làm, nên tránh**: hành động cụ thể, gắn với mốc thời gian nếu có. Không chung chung kiểu "hãy cẩn thận".
+6. **Điều có thể làm kết luận sai**: điểm kém chắc nhất của quẻ (dụng thần phương án hai, trạng thái có hai cách đọc, dữ liệu còn thiếu). Quẻ lưng chừng thì đề nghị chạy hội đồng (mục 5).
+
+**Phần B: căn cứ** (cho người muốn kiểm; gọn, mỗi ý có trích dữ liệu):
+
+7. **Quẻ**: phương pháp, thời điểm, quy ước lịch đang dùng; quẻ chủ, quẻ biến, quẻ hỗ; nhật thần, nguyệt kiến, tuần không; hào động; cảnh báo nếu có.
+8. **Dụng thần**: chọn gì, hào nào, vì sao; hệ nguyên, kỵ, cừu, nhàn.
+9. **Phân tích**: tám góc nhìn ở mục 5 (hoặc các bước Mai Hoa ở mục 6), mỗi ý có trích dữ liệu.
+10. Một dòng ghi chú: "Mức vượng suy theo thang nội bộ của engine; quẻ là công cụ tham khảo."
+
+Bảng hào đầy đủ chỉ đưa khi người dùng muốn xem.
 
 ## 8. Giới hạn an toàn
 

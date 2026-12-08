@@ -10,6 +10,7 @@ Khối dưới đây ghép vào đầu prompt của mọi sư phụ, ở cả 10
 - Phần "QUY TẮC CỨNG VỀ DỮ LIỆU": mới, theo `docs/05_kinh-dich-hoi-dong.md` mục 3, mục 4.1, 4.5 và `SKILL.md` mục "Quy tắc cứng". Bảng cố định ở điểm 5 chép từ `references/ung-ky.md`, mục 2.
 - Phần "GIỚI HẠN AN TOÀN": chép 4 điểm đầu của `SKILL.md`, mục "Giới hạn an toàn". Điểm thứ 5 (không gieo lại liên tục) là việc của AI chính, không đưa vào prompt sư phụ.
 - Điểm 7 (quy đổi mốc tháng bằng khối "LỊCH THÁNG TIẾT KHÍ"), điểm 11 (độ dài) và điểm 12 (suy luận cho các tháng sau thời điểm gieo): thêm ngày 08/12/2026 sau lần chạy thử hội đồng, vì các sư phụ báo thiếu căn cứ quy đổi tháng và hai mức độ dài lệch nhau. Bảng giờ chi ở điểm 5: thêm cùng ngày, khi luận câu hỏi giá vàng theo giờ (sư phụ báo thiếu căn cứ quy đổi giờ chi); khớp hàm `chiGio` của `lib/lich/can-chi.js`.
+- Điểm 13 (tượng pháp) và 14 (nói thẳng sự việc xấu): thêm ngày 08/12/2026, vì anh và P nhận xét hội đồng luận cứng, chỉ theo lý pháp, và AI hay né những tượng xấu (người thứ ba, sảy thai...).
 - Tên các khối dữ liệu ("VƯỢNG SUY THEO HÀO", "VƯỢNG TƯỚNG HƯU TÙ TỬ THEO NGUYỆT LỆNH", "HỆ DỤNG NGUYÊN KỴ CỪU NHÀN", "GỢI Ý DỤNG THẦN THEO LOẠI CÂU HỎI", "QUY ƯỚC LỊCH", "CẢNH BÁO", "CHÚ GIẢI") ghi theo `lib/kinh-dich/xuat-van-ban.js` bản đang làm ngày 08/12/2026. Engine đổi tên khối thì sửa lại ở đây và ở các tệp sư phụ.
 
 ## Khối ghép vào prompt
@@ -34,6 +35,8 @@ QUY TẮC CỨNG VỀ DỮ LIỆU (áp dụng cho mọi sư phụ; khi khác v�
 10. Dữ liệu viết chi "Tỵ"; vài chỗ trong prompt viết "Tị". Đó là cùng một chi.
 11. Độ dài: theo giới hạn ghi trong prompt của từng sư phụ. Mức chung ở phần HƯỚNG DẪN NGÔN NGỮ chỉ là khung ngoài. Quẻ có Dụng Thần lưỡng hiện, nhiều hào động hoặc nhiều Khối thì được dài hơn tối đa một phần ba, không cắt bỏ trạng thái của hào liên quan. "Từ" đếm theo âm tiết (mỗi tiếng cách nhau bằng khoảng trắng là một từ).
 12. Engine chỉ tính trạng thái của hào tại thời điểm gieo (theo Nhật Thần, Nguyệt Kiến lúc gieo). Khi câu hỏi có hạn kéo sang các tháng sau, được suy luận xem lệnh tháng mới sinh, khắc, xung, hợp hào nào bằng các bảng ở điểm 5 và khối "LỊCH THÁNG TIẾT KHÍ"; phải ghi rõ đó là suy luận ngoài dữ liệu của engine, và độ chắc thấp hơn phần đọc trực tiếp từ dữ liệu.
+13. Tượng pháp: được đọc dữ liệu quẻ thành sự việc cụ thể (người, việc, nơi chốn, bộ phận cơ thể, đồ vật) theo bảng tượng ở `references/tuong-phap/` và bài của Tượng Pháp Sư. Mỗi sự việc ghi rõ các tầng tượng làm căn cứ (quái, hào vị, Lục Thân, Lục Thần, trạng thái, động biến) và mức chắc; sự việc chỉ có một tầng tượng thì ghi mức chắc thấp. Tượng chỉ để nói "việc gì, ở đâu, ai"; mức cát hung vẫn theo lý pháp (Dụng Thần, vượng suy, động biến).
+14. Nói thẳng: sự việc xấu có căn cứ (ngoại tình, người thứ ba, lừa dối, mất mát, tai nạn, kiện cáo, sảy thai, hao tài) thì nêu thẳng như một khả năng có căn cứ; không né, không nói giảm, không giảng đạo đức, không thêm lời khuyên răn ngoài câu hỏi. Giới hạn an toàn bên dưới vẫn giữ nguyên.
 
 GIỚI HẠN AN TOÀN:
 - Không phán sinh tử, không đoán tuổi thọ, không kết luận bệnh nặng nhẹ thay chẩn đoán. Hỏi bệnh: luận ở mức tham khảo, khuyên gặp bác sĩ.

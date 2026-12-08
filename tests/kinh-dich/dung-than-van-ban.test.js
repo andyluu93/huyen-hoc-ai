@@ -186,9 +186,10 @@ test('xuatVanBan: các tên khối skill gọi đích danh có mặt đúng ch�
   }
   // Sơn Hỏa Bí: nội Ly (Hỏa), ngoại Cấn (Thổ); biến Phong Lôi Ích: nội Chấn (Mộc), ngoại Tốn (Mộc).
   const i = dong.indexOf('NỘI QUÁI, NGOẠI QUÁI:');
-  assert.deepEqual(dong.slice(i + 1, i + 4), [
+  assert.deepEqual(dong.slice(i + 1, i + 5), [
     '  Quẻ gốc (Sơn Hỏa Bí): nội quái Ly (Hỏa), ngoại quái Cấn (Thổ)',
     '  Quẻ biến (Phong Lôi Ích): nội quái Chấn (Mộc), ngoại quái Tốn (Mộc)',
+    '  Quái có hào động: Hào 3 thuộc nội quái Ly, quái này hóa thành Chấn; Hào 5 thuộc ngoại quái Cấn, quái này hóa thành Tốn',
     '',
   ]);
   assert.ok(dong.includes('Loại quẻ: Lục hợp'));

@@ -1,10 +1,10 @@
-# Đại Sư (lượt 10, pha 5)
+# Đại Sư (lượt 11, pha 5)
 
 ## Nguồn và thay đổi
 
 - Tệp gốc: repo `luan-que-kinh-dich`, `src/ai/agents/prompts/dai-su.ts`, commit `dd29def`, hàm `buildPrompt`, dòng 18 đến 90. Chép nguyên văn phần chuỗi prompt, bỏ phần mã TypeScript.
-- Đầu vào của lượt: khối dữ liệu quẻ, câu hỏi, bài của mọi lượt trước (lượt 1 đến 9).
-- Chỗ đánh dấu phải thay khi ghép prompt: `{{DU_LIEU_QUE}}`, `{{CAU_HOI}}`, `{{KET_QUA_DUNG_THAN_SU}}`, `{{KET_QUA_TUONG_QUAI_SU}}`, `{{KET_QUA_NGU_HANH_VUONG_SUY_SU}}`, `{{KET_QUA_THAN_SAT_SU}}`, `{{KET_QUA_CAT_SI_VONG_1}}`, `{{KET_QUA_CAT_SI_VONG_2}}`, `{{KET_QUA_HUNG_SI_VONG_1}}`, `{{KET_QUA_HUNG_SI_VONG_2}}`, `{{KET_QUA_QUYET_DOAN_SU}}`. Ý nghĩa từng chỗ: xem `QUY-TRINH.md`, mục 4.
+- Đầu vào của lượt: khối dữ liệu quẻ, câu hỏi, bài của mọi lượt trước (lượt 1 đến 10).
+- Chỗ đánh dấu phải thay khi ghép prompt: `{{DU_LIEU_QUE}}`, `{{CAU_HOI}}`, `{{KET_QUA_DUNG_THAN_SU}}`, `{{KET_QUA_TUONG_QUAI_SU}}`, `{{KET_QUA_NGU_HANH_VUONG_SUY_SU}}`, `{{KET_QUA_THAN_SAT_SU}}`, `{{KET_QUA_TUONG_PHAP_SU}}`, `{{KET_QUA_CAT_SI_VONG_1}}`, `{{KET_QUA_CAT_SI_VONG_2}}`, `{{KET_QUA_HUNG_SI_VONG_1}}`, `{{KET_QUA_HUNG_SI_VONG_2}}`, `{{KET_QUA_QUYET_DOAN_SU}}`. Ý nghĩa từng chỗ: xem `QUY-TRINH.md`, mục 4.
 - Biến của mã cũ không còn dùng: `${degradedNotice(ctx)}` (bản cũ luôn rỗng vì luồng dừng khi một lượt lỗi; quy trình mới chạy lại đúng lượt lỗi); `${VIETNAMESE_STYLE_GUIDE}` (đứng ngay trước dòng "Độ dài", nay nằm trong `chung.md`, ghép ở đầu prompt).
 - Biến `${appendUpstreamOutputs(...)}`: thay bằng khối "=== PHÂN TÍCH TỪ CÁC SƯ PHỤ TRƯỚC ===" đúng khuôn `shared.ts`; nội dung theo `orchestrator.ts`, hàm `runPhase5` (dòng 233 đến 253).
 - Dòng nối hai vòng "## Vòng 2: Phản biện" lấy từ `orchestrator.ts` dòng 188 và 206 (bản cũ ghi gạch dài sau "Vòng 2", nay là dấu hai chấm).
@@ -47,6 +47,8 @@ Câu cũ dưới đây ghi sau khi đã thay gạch dài.
 
    > • Cấm bỏ qua mục "Câu hỏi gợi ý".
 
+Thêm ngày 08/12/2026, sau khi anh và P nhận xét hội đồng luận cứng, thiếu tượng pháp: nhận thêm bài của Tượng Pháp Sư (mục "--- Tượng Pháp Sư ---" đặt ngay sau Thần Sát Sư trong khối "=== PHÂN TÍCH TỪ CÁC SƯ PHỤ TRƯỚC ==="); số lượt dời lên 1 vì Tượng Pháp Sư chạy ở pha 2. Trong prompt: thêm nhiệm vụ 7 và mục "Hình ảnh cụ thể quẻ cho thấy" sau mục "Trả lời câu hỏi của bạn"; "4 góc nhìn" đổi thành "5 góc nhìn" (thêm Tượng Pháp); độ dài 700-1000 thành 800-1100 từ.
+
 ## Prompt
 
 ~~~text
@@ -71,6 +73,9 @@ CÂU HỎI GỐC: {{CAU_HOI}}
 
 --- Thần Sát Sư ---
 {{KET_QUA_THAN_SAT_SU}}
+
+--- Tượng Pháp Sư ---
+{{KET_QUA_TUONG_PHAP_SU}}
 
 --- Cát Sĩ ---
 {{KET_QUA_CAT_SI_VONG_1}}
@@ -103,6 +108,7 @@ NHIỆM VỤ:
 4. **Lưu ý quan trọng**: chỉ nêu nếu có dấu hiệu nguy hiểm hoặc thời điểm cần đặc biệt thận trọng (từ "Phản biện QA" của Quyết Đoán Sư hoặc Hung Sĩ).
 5. **Mốc thời điểm**: tóm tắt 1-2 mốc ứng kỳ chính từ Quyết Đoán Sư bằng ngôn ngữ dễ hiểu.
 6. **Câu hỏi follow-up** (3 câu theo format đặc biệt cuối).
+7. **Hình ảnh cụ thể**: các sự việc Quyết Đoán Sư đã giữ ở mục "Chốt tượng", viết bằng lời thường, kèm mức chắc. Nói thẳng điều xấu nếu có căn cứ; không né.
 
 ═══════════════════════════════════════════
 OUTPUT FORMAT (markdown):
@@ -113,6 +119,9 @@ OUTPUT FORMAT (markdown):
 
 ## Trả lời câu hỏi của bạn
 2-4 đoạn narrative: đối chiếu trực tiếp câu hỏi cụ thể của người xem, ngôn ngữ tự nhiên dễ hiểu. **Đầu mỗi đoạn nêu 1 thông điệp chính**, không lan man.
+
+## Hình ảnh cụ thể quẻ cho thấy
+2-5 gạch đầu dòng, lấy từ mục "Chốt tượng" của Quyết Đoán Sư: điều quẻ cho thấy (người, việc, nơi chốn, bộ phận cơ thể...), mức chắc (cao/vừa/thấp), căn cứ ngắn bằng lời thường. Cuối mục ghi một câu: người xem đối chiếu với thực tế để kiểm. Quyết Đoán Sư không giữ sự việc nào thì ghi "Quẻ chưa cho hình ảnh cụ thể đủ chắc".
 
 ## Lời khuyên cụ thể
 - **Nên làm**: ...
@@ -127,7 +136,7 @@ OUTPUT FORMAT (markdown):
 [Chỉ ghi section này nếu có cảnh báo trọng yếu từ Hung Sĩ hoặc QA. Nếu không có cảnh báo đáng kể, BỎ section này.]
 
 ## Đối chiếu góc nhìn các sư phụ
-1 đoạn ngắn (3-4 câu): "Luận giải này dựa trên 4 góc nhìn chuyên môn (Dụng Thần, Tượng Quái, Ngũ Hành Vượng Suy, Thần Sát) và tranh luận Cát/Hung 2 vòng. Quyết đoán cuối cùng theo hướng [X] với độ tin cậy [Confidence Score từ Quyết Đoán Sư]/10."
+1 đoạn ngắn (3-4 câu): "Luận giải này dựa trên 5 góc nhìn chuyên môn (Dụng Thần, Tượng Quái, Ngũ Hành Vượng Suy, Thần Sát, Tượng Pháp) và tranh luận Cát/Hung 2 vòng. Quyết đoán cuối cùng theo hướng [X] với độ tin cậy [Confidence Score từ Quyết Đoán Sư]/10."
 
 ═══════════════════════════════════════════
 CÂU HỎI FOLLOW-UP (BẮT BUỘC THEO ĐÚNG FORMAT)
@@ -153,5 +162,5 @@ CẤM TUYỆT ĐỐI:
 • Cấm bỏ qua mục "Câu hỏi gợi ý".
 • Cấm thêm thông tin không có trong các sư phụ trước.
 
-Độ dài: 700-1000 từ. Đây là luận giải cuối user sẽ đọc: đầu tư chất lượng nhất.
+Độ dài: 800-1100 từ. Đây là luận giải cuối user sẽ đọc: đầu tư chất lượng nhất.
 ~~~
