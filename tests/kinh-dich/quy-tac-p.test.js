@@ -74,7 +74,28 @@ test('vuongSuyHao: nhật mộ có sinh vượng trừ nhẹ, hưu tù bị ti�
   const vuong = vuongSuyHao({ chi: 'Tý', dong: false, chiBien: null }, ctx, []);
   assert.equal(vuong.nhap_mo, 'Nhập khố (Nhật mộ)');
   assert.ok(vuong.chi_tiet.includes('Nhật mộ (có sinh vượng, chờ xuất mộ) -2'));
-  const bo = vuongSuyHao({ chi: 'Tuất', dong: false, chiBien: null }, ctx, ['Thân']);
+  const bo = vuongSuyHao({ chi: 'Mùi', dong: false, chiBien: null }, ctx, ['Thân']);
   assert.equal(bo.nhap_mo, 'Nhập mộ (Nhật mộ)');
   assert.ok(bo.chi_tiet.includes('Nhật mộ (hưu tù, bị hào động tiết khắc) -15'));
+});
+test('Hào tĩnh vượng bị nhật xung là Ám động, không tính nhập mộ tại ngày xung nó (P lần 3)', () => {
+  // Tuất Thổ tháng Tý, ngày Thìn: Thìn xung Tuất, Thìn cũng là mộ của Thổ.
+  const vs = vuongSuyHao({ chi: 'Tuất', dong: false, chiBien: null }, ctx, []);
+  assert.ok(vs.trang_thai.includes('Ám động'));
+  assert.equal(vs.nhap_mo, null);
+});
+
+test('Hào tĩnh vượng có lực bị nguyệt xung là Ám động; yếu thì vẫn Nguyệt phá (P lần 3)', () => {
+  // Tý Thủy tháng Ngọ, ngày Thân (Kim sinh Thủy): có lực, Ám động.
+  const manh = vuongSuyHao({ chi: 'Tý', dong: false, chiBien: null }, { chiThang: 'Ngọ', chiNgay: 'Thân', tuanKhong: ['Thìn', 'Tỵ'] }, []);
+  assert.ok(manh.trang_thai.includes('Ám động'));
+  assert.equal(manh.nguyet_pha, false);
+  assert.ok(manh.chi_tiet.includes('Ám động (nguyệt xung) +5'));
+  // Tý Thủy tháng Ngọ, ngày Mùi (Thổ khắc Thủy): yếu, Nguyệt phá.
+  const yeu = vuongSuyHao({ chi: 'Tý', dong: false, chiBien: null }, { chiThang: 'Ngọ', chiNgay: 'Mùi', tuanKhong: ['Tý', 'Sửu'] }, []);
+  assert.ok(yeu.trang_thai.includes('Nguyệt phá'));
+  assert.equal(yeu.nguyet_pha, true);
+  // Hào động bị nguyệt xung: vẫn Nguyệt phá (Ám động chỉ xét hào tĩnh).
+  const dong = vuongSuyHao({ chi: 'Tý', dong: true, chiBien: 'Hợi' }, { chiThang: 'Ngọ', chiNgay: 'Thân', tuanKhong: ['Thìn', 'Tỵ'] }, []);
+  assert.equal(dong.nguyet_pha, true);
 });

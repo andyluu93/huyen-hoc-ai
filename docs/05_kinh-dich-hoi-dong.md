@@ -117,13 +117,14 @@ Sau hai lần chạy hội đồng (quẻ mẫu và một quẻ hỏi giá cả 
 
 Mở rộng của engine, chờ P xác nhận: hồi đầu sinh tính như hào động sinh, hồi đầu khắc tính như bị khắc.
 
-P trả lời lần 2 (cùng ngày, sau 5 câu hỏi thêm; P trả lời 3 câu, chưa trả lời câu ám động kèm nhập mộ và câu mốc năm Mai Hoa):
+P trả lời lần 2 (cùng ngày, sau 5 câu hỏi thêm; P trả lời 3 câu trước, câu ám động kèm nhập mộ trả lời sau, câu mốc năm Mai Hoa chưa trả lời):
 
 | Chỗ | P trả lời | Engine |
 |---|---|---|
 | Hào động gặp Tuần Không, không lâm nguyệt, lâm nhật | Được nhật nguyệt sinh vượng thì vẫn là Giả không. Về lý hào động vẫn có lực, nhưng Tuần Không là ứng kỳ: ví dụ kỵ thần Thân Kim tuần không động khắc dụng thần Dần Mộc thì hiện tại chưa xảy ra, chờ ngày Thân (xuất không) hoặc xung không mới khắc | Giữ điểm sinh khắc; ghi ngày chờ vào `chi_tiet` của hào bị tác động và của chính hào động |
 | Nhập mộ tại nhật thần, Hưu Tù, không có hào động tác động | Tùy hào: Kim nhập mộ ở Sửu vừa mộ vừa được sinh trợ, có thể chờ; Mão Mộc nhập mộ ở Mùi thì bỏ | Nhật thần sinh hoặc trợ hào: Nhập khố, chờ xuất mộ; còn lại: Nhập mộ, bỏ |
 | Hào trùng chi ngày mà ngày là mộ của nó | Là Lâm Nhật Kiến, không phải mộ. Mộ là tượng; về lý chỉ có sinh khắc xung hợp | Không tính nhập mộ cho hào lâm nhật |
+| Hào vừa bị nhật xung vừa nhập mộ tại ngày đó (ví dụ hào Tuất gieo ngày Thìn) | Bị ngày xung là Ám động; nguyệt xung cũng là Ám động; chỉ cần hào vượng có lực | Hào tĩnh có lực bị nhật xung: Ám động, không tính nhập mộ tại ngày đó. Hào tĩnh bị nguyệt xung mà điểm sau nguyệt và nhật dương: Ám động (cộng 5) thay cho Nguyệt phá (trừ 5); yếu thì vẫn Nguyệt phá. Ngưỡng "điểm dương" do engine đặt, chờ P xác nhận |
 
 Các trường hợp P chưa nêu ghi ở `lib/kinh-dich/README.md`, mục "Cần chuyên gia xác nhận", điểm 13 và 14.
 

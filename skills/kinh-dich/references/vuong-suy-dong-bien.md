@@ -60,7 +60,7 @@ Các tầng mâu thuẫn: ưu tiên dụng thần, nhật nguyệt, hào động
 | "Giả không" | Lâm tuần không nhưng có lực: việc tạm chưa hiện, đến lúc xuất không thì dùng được. |
 | "Chân không" | Lâm không mà suy: việc rỗng, khó thành, hoặc rất chậm. |
 | `nguyet_pha` / "Nguyệt phá" | Tổn lực nặng trong tháng này. Là dụng thần thì bất lợi; là kỵ thần thì rủi ro bị phá, có lợi cho mình. |
-| "Ám động" (`am_dong`) | Hào tĩnh có lực bị nhật xung, phát động ngầm, việc đến bất ngờ. |
+| "Ám động" (`am_dong`) | Hào tĩnh có lực bị nhật xung hoặc nguyệt xung (theo P), phát động ngầm, việc đến bất ngờ. |
 | "Nhật phá" (`nhat_pha`) | Hào tĩnh yếu bị nhật xung, tổn nặng. |
 | "Nhật xung hào động" | Engine chỉ gắn nhãn, chưa phân "xung tán" hay "xung khởi" (README, điểm 6). Nêu cả hai khả năng, không tự chốt. |
 | "Nhập mộ (Nhật mộ / Động mộ / Hóa mộ)" | Bị giam, bế tắc, chờ xung mộ mới mở. |

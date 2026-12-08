@@ -65,7 +65,7 @@ Thứ tự khóa trong JSON thật có thể khác bảng trên.
 | `luc_than` | Phụ Mẫu, Huynh Đệ, Tử Tôn, Thê Tài, Quan Quỷ (theo ngũ hành cung quẻ chủ). |
 | `luc_than_thu` | Lục thần (lục thú): Thanh Long, Chu Tước, Câu Trần, Đằng Xà, Bạch Hổ, Huyền Vũ. |
 | `tuan_khong` | Chi hào nằm trong `tuan_khong`. |
-| `nguyet_pha` | Chi hào xung nguyệt kiến. |
+| `nguyet_pha` | Chi hào xung nguyệt kiến mà hào yếu, hoặc hào đang động. Hào tĩnh có lực bị nguyệt xung thì là Ám động (theo P), `nguyet_pha` là false. |
 | `nhat_xung` | Chi hào xung nhật thần (cả hào tĩnh lẫn động). |
 | `am_dong` | Hào tĩnh bị nhật xung khi điểm nội bộ (tính tới bước xét nhật xung, sau nguyệt và nhật) không âm. |
 | `nhat_pha` | Hào tĩnh bị nhật xung khi điểm nội bộ tại bước đó âm. |
@@ -77,7 +77,7 @@ Thứ tự khóa trong JSON thật có thể khác bảng trên.
 
 Nhãn có thể gặp trong `vuong_suy.trang_thai`: "Nguyệt phá", "Ám động", "Nhật phá", "Nhật xung hào động", "Nhập mộ (...)", "Nhập khố (...)", "Giả không", "Chân không".
 
-Chuỗi có thể gặp trong `vuong_suy.chi_tiet`: "Lâm nguyệt", "Đồng hành với nguyệt kiến", "Nguyệt sinh", "Nguyệt khắc", "Nguyệt hợp", "Nguyệt phá", "Lâm nhật", "Đồng hành với nhật thần", "Nhật sinh", "Nhật khắc", "Nhật hợp", "Ám động", "Nhật phá", "Hồi đầu sinh", "Hồi đầu khắc", "Hóa tiến", "Hóa thoái", "Nhật mộ", "Động mộ", "Hóa mộ", "Chân không", "Hào động X sinh", "Hào động X khắc" (X là chi của hào động khác). Mỗi chuỗi kèm số điểm cộng trừ.
+Chuỗi có thể gặp trong `vuong_suy.chi_tiet`: "Lâm nguyệt", "Đồng hành với nguyệt kiến", "Nguyệt sinh", "Nguyệt khắc", "Nguyệt hợp", "Nguyệt phá", "Lâm nhật", "Đồng hành với nhật thần", "Nhật sinh", "Nhật khắc", "Nhật hợp", "Ám động", "Nhật phá", "Hồi đầu sinh", "Hồi đầu khắc", "Hóa tiến", "Hóa thoái", "Ám động (nguyệt xung)", "Nhật mộ", "Động mộ", "Hóa mộ", "Chân không", "Hào động X sinh", "Hào động X khắc" (X là chi của hào động khác). Mỗi chuỗi kèm số điểm cộng trừ.
 
 Lưu ý: dòng "Hào động X sinh/khắc" là căn cứ để nói hào động nào đang sinh hoặc khắc hào này. Quan hệ hợp, xung, hình, hại giữa các hào đọc ở `hop_xung_hao`, `tam_hinh`, `luc_hai` (mục 7).
 
